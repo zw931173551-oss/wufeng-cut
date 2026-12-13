@@ -1,0 +1,33 @@
+{
+  "version": "2026.11.29.1",
+  "motions": [
+    {"id":"window.depth-flip","label":"同窗透视翻面","role":"window_switch","requires":["real_before","real_after","blender_switch_pass"]},
+    {"id":"window.layered-swap","label":"前后窗口错层交接","role":"window_switch","requires":["real_before","real_after"]},
+    {"id":"focus.real-window-push","label":"实录和鼠标同步推近","role":"recording_focus","requires":["real_recording","target_bounds"]},
+    {"id":"focus.lift-real-line","label":"真实选区连鼠标提到前景","role":"recording_focus","requires":["real_recording","target_bounds","safe_excerpt"]},
+    {"id":"quotes.blender-depth","label":"真实原话卡的景深拆解","role":"quote_steps","requires":["real_source_window","real_quotes","blender_quote_pass"]},
+    {"id":"quotes.source-and-steps","label":"原窗口留屏与原话逐项展开","role":"quote_steps","requires":["real_source_window","real_quotes"]}
+  ],
+  "sound_kits": [
+    {
+      "id":"soft",
+      "label":"UI SFX Soft",
+      "cues":{
+        "switch":"assets/sfx/soft/switch.wav",
+        "focus":"assets/sfx/soft/focus.wav",
+        "step":"assets/sfx/soft/step.wav",
+        "result":"assets/sfx/soft/result.wav"
+      }
+    },
+    {
+      "id":"studio",
+      "label":"UI SFX Studio",
+      "cues":{
+        "switch":"assets/sfx/studio/switch.wav",
+        "focus":"assets/sfx/studio/focus.wav",
+        "step":"assets/sfx/studio/step.wav",
+        "result":"assets/sfx/studio/result.wav"
+      }
+    }
+  ]
+}

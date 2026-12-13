@@ -1,0 +1,566 @@
+{
+  "title": "一页枝鸥 Overlay Studio 官方全量源码库（25 组件 + 15 原版音效）",
+  "repo": "https://github.com/jeszhou/overlay-studio",
+  "license_summary": "源码公开免费使用协议 v1.0：免费无限次用于个人与商业视频制作，成片归你且无需署名；禁止转售本软件本身或作 SaaS 服务提供。",
+  "groups": [
+    {
+      "title": "常驻层",
+      "count": 3,
+      "ids": [
+        "chapter-bar",
+        "pin-board",
+        "caption-track"
+      ]
+    },
+    {
+      "title": "证据实证",
+      "count": 1,
+      "ids": [
+        "stat-proof"
+      ]
+    },
+    {
+      "title": "数据指标",
+      "count": 9,
+      "ids": [
+        "ring-metric",
+        "odometer",
+        "rank-bars",
+        "growth-curve",
+        "growth-bars",
+        "donut-split",
+        "waterfall-bridge",
+        "radar-profile",
+        "waffle-fill"
+      ]
+    },
+    {
+      "title": "对比取舍",
+      "count": 1,
+      "ids": [
+        "versus-card"
+      ]
+    },
+    {
+      "title": "金句观点",
+      "count": 2,
+      "ids": [
+        "quote-lockup",
+        "punch-pill"
+      ]
+    },
+    {
+      "title": "步骤流程",
+      "count": 2,
+      "ids": [
+        "step-timeline",
+        "checklist"
+      ]
+    },
+    {
+      "title": "教程标注",
+      "count": 2,
+      "ids": [
+        "term-card",
+        "ui-callout"
+      ]
+    },
+    {
+      "title": "文字进场",
+      "count": 2,
+      "ids": [
+        "blur-text",
+        "type-shift"
+      ]
+    },
+    {
+      "title": "人物锚定",
+      "count": 1,
+      "ids": [
+        "entity-chips"
+      ]
+    },
+    {
+      "title": "场景 · 运镜",
+      "count": 1,
+      "ids": [
+        "focus-card"
+      ]
+    },
+    {
+      "title": "场景 · B-roll",
+      "count": 1,
+      "ids": [
+        "terminal-3d"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "chapter-bar",
+      "symbol": "chapterBarDef",
+      "name": "ChapterBar",
+      "group": "常驻层",
+      "group_idx": 0,
+      "description": "常驻章节导航 · 顶部全程在场的本期地图",
+      "usage": "章节导航条,贴顶全宽全程在场",
+      "trigger": "每期一张,start=0 到视频结尾",
+      "key_params": "`chapters`(「章名 起始秒」`\\",
+      "tags": [
+        "生长描画"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    chapters: \"开场 0 | 章节名 6 | 按起始秒填 14 | 结尾 24\",\n    accent: \"blue\",\n    showProgress: true,\n    progMode: \"fill\",\n    progAccent: \"\",\n    progAlpha: 0.25,\n    hideAt: \"\",\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/ChapterBar.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/ChapterBar.tsx",
+      "line_count": 78
+    },
+    {
+      "id": "pin-board",
+      "symbol": "pinBoardDef",
+      "name": "PinBoard",
+      "group": "常驻层",
+      "group_idx": 0,
+      "description": "要点钉板 · 讲过的要点逐条钉在角落,全程不消失",
+      "usage": "要点钉板 · 讲过的要点逐条钉在角落,全程不消失",
+      "trigger": "一段里有 2-4 条短要点要「讲过也不撤」,钉在角落陪跑整段;只放短句不放数据行",
+      "key_params": "`theme`(底色(此卡独立生效))、`position`(落位)、`title`(章节标题(可空))、`subtitle`(强调副题(可空))、`items`(要点(/ 分隔,逐条落钉))、`stepMs`(每条落钉间隔(卡点用))、`accent`(强调色(副题))",
+      "tags": [
+        "逐条落位",
+        "堆叠累积"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    position: \"top-right\",\n    title: \"本段主题写这里\",\n    subtitle: \"小标题:\",\n    items: \"要点一|要点二|要点三|要点四\",\n    stepMs: 4000,\n    times: \"\",\n    accent: \"blue\",\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/PinBoard.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/PinBoard.tsx",
+      "line_count": 77
+    },
+    {
+      "id": "caption-track",
+      "symbol": "captionTrackDef",
+      "name": "CaptionTrack",
+      "group": "常驻层",
+      "group_idx": 0,
+      "description": "常驻双语字幕 · 中文主行 + 英文小字 + 关键词点亮",
+      "usage": "双语字幕层,底部居中全程在场",
+      "trigger": "每期一张,start=0 到视频结尾",
+      "key_params": "`lines`(一行一条`起始\\",
+      "tags": [
+        "扫过点亮"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    font: \"\",\n    strokeOn: false,\n    strokeW: 3,\n    strokeColor: \"#000000\",\n    lines:\n      \"0|4|这里是*双语字幕层*的中文主行|This is the bilingual caption layer\\n\" +\n      \"4|8|加星号的词会被*强调色*点亮|Starred words light up in accent\\n\" +\n      \"8|12|它跟着时间轴自动换行|It follows the timeline\",\n    accent: \"blue\",\n    showEn: true,\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/CaptionTrack.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/CaptionTrack.tsx",
+      "line_count": 165
+    },
+    {
+      "id": "stat-proof",
+      "symbol": "statProofDef",
+      "name": "StatProof",
+      "group": "证据实证",
+      "group_idx": 1,
+      "description": "数字实证 · 巨号滚动计数 + 双语注脚",
+      "usage": "数字实证,巨号滚动计数",
+      "trigger": "里程碑/成绩/金额:\"三万粉达成\"",
+      "key_params": "`kicker`(EN等宽)、`kickerZh`、`value`、`prefix`/`suffix`、`footEn`/`footZh`、`countMs`(卡点)、`position`",
+      "tags": [
+        "滚动计数"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    position: \"left\",\n    kicker: \"EN KICKER · HERE\",\n    kickerZh: \"中文小注写在这\",\n    value: 10000,\n    suffix: \"+\",\n    prefix: \"\",\n    footEn: \"EN FOOTNOTE · SOURCE\",\n    footZh: \"数字的出处写在这\",\n    countMs: 1600,\n    accent: \"blue\",\n    ...GLASS_DEFAULTS,\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/StatProof.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/StatProof.tsx",
+      "line_count": 654
+    },
+    {
+      "id": "ring-metric",
+      "symbol": "ringMetricDef",
+      "name": "RingMetric",
+      "group": "数据指标",
+      "group_idx": 2,
+      "description": "指标环 · 圆环进度 + 数字滚动",
+      "usage": "指标环",
+      "trigger": "单个比例指标(圆环更醒目)",
+      "key_params": "`kicker`、`value`、`max`、`unit`、`label`、`position`(left/right/center)",
+      "tags": [
+        "滚动计数",
+        "生长描画"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    position: \"right\",\n    kicker: \"比例指标\",\n    value: 92.4,\n    max: 100,\n    decimals: 1,\n    unit: \"%\",\n    label: \"圆环注水到这个比例\",\n    accent: \"blue\",\n    ...GLASS_DEFAULTS,\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/RingMetric.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/RingMetric.tsx",
+      "line_count": 453
+    },
+    {
+      "id": "odometer",
+      "symbol": "odometerDef",
+      "name": "Odometer",
+      "group": "数据指标",
+      "group_idx": 2,
+      "description": "翻牌计数器 · 每位数字滚轮到位",
+      "usage": "翻牌计数器",
+      "trigger": "单个整数的里程表滚轮",
+      "key_params": "`kicker`、`value`(整数)、`unit`、`label`、`position`",
+      "tags": [
+        "滚动计数",
+        "翻转轮换"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    position: \"center\",\n    kicker: \"整数计数\",\n    value: 500,\n    unit: \"万\",\n    label: \"里程表翻牌,机械感十足\",\n    accent: \"blue\",\n    ...GLASS_DEFAULTS,\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/Odometer.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/Odometer.tsx",
+      "line_count": 425
+    },
+    {
+      "id": "rank-bars",
+      "symbol": "rankBarsDef",
+      "name": "RankBars",
+      "group": "数据指标",
+      "group_idx": 2,
+      "description": "数据排名条 · 条形生长 + 数值滚动",
+      "usage": "数据排名条",
+      "trigger": "多项数据对比排名:\"A 42%、B 21%\"",
+      "key_params": "`title`、`rows`(`名称,数值`用`\\",
+      "tags": [
+        "生长描画",
+        "滚动计数"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    position: \"left\",\n    title: \"多项数据 · 对比排名\",\n    rows: \"第一名,42|第二名,21|第三名,10\",\n    suffix: \"%\",\n    accent: \"blue\",\n    ...GLASS_DEFAULTS,\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/RankBars.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/RankBars.tsx",
+      "line_count": 461
+    },
+    {
+      "id": "growth-curve",
+      "symbol": "growthCurveDef",
+      "name": "GrowthCurve",
+      "group": "数据指标",
+      "group_idx": 2,
+      "description": "增长曲线 · 平滑曲线动画画出+渐变面积,峰值滚动计数",
+      "usage": "增长曲线:平滑曲线动画画出+渐变面积,峰值滚动计数",
+      "trigger": "\"越攒越多/一路上涨\"的复利叙事(粉丝数、资产库存、收入)",
+      "key_params": "`kicker`/`kickerZh`、`points`(「标签 数值」`\\",
+      "tags": [
+        "生长描画",
+        "滚动计数"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    position: \"left\",\n    kicker: \"GROWTH · EN KICKER\",\n    kickerZh: \"什么在增长写在这\",\n    points: \"标签一 12|标签二 26|标签三 45|标签四 66\",\n    unit: \"张\",\n    drawMs: 1600,\n    caption: \"小注写数据口径/出处\",\n    accent: \"blue\",\n    focus: \"last\",\n    delta: true,\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/GrowthCurve.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/GrowthCurve.tsx",
+      "line_count": 653
+    },
+    {
+      "id": "growth-bars",
+      "symbol": "growthBarsDef",
+      "name": "GrowthBars",
+      "group": "数据指标",
+      "group_idx": 2,
+      "description": "前后两柱 + 涨幅 · 一根灰柱「之前」、一根强调色柱「之后」长上去,数字跟着滚;两柱之间虚线弧箭头 + 贴纸「翻了一倍多」;右边一列要点胶囊依次亮起,最后一颗用强调色 —— 讲一个比例前后变了多少、多出来的花在哪",
+      "usage": "前后两柱 + 涨幅 · 灰柱「之前」对强调色柱「之后」+ 涨幅贴纸 + 可选要点列",
+      "trigger": "「从 10% 涨到了 22%,翻了一倍多」;两柱前后对比 + 涨幅贴纸,可带一列要点讲多出来的花在哪",
+      "key_params": "`title`(标题(*词*强调))、`note`、`aLabel`/`aValue`、`bLabel`/`bValue`、`unit`、`sticker`(涨幅贴纸)、`pointsTitle`/`points`(要点`\\",
+      "tags": [
+        "生长描画",
+        "滚动计数"
+      ],
+      "defaults_ts": "{\n    ...NV_BASE_DEFAULTS,\n    title: \"两根柱子:看*涨了多少*\",\n    note: \"填上前后两个数就行\",\n    aLabel: \"之前\",\n    aValue: 10,\n    bLabel: \"之后\",\n    bValue: 22,\n    unit: \"%\",\n    sticker: \"变化贴这里\",\n    pointsTitle: \"下面能列要点:\",\n    points: \"写要点:主字加一句|念到哪:哪条就亮|三四条:别写太长\",\n    times: \"0.3|1.0|1.9\",\n    pointTimes: \"2.4|2.9|3.4\",\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/narrative/GrowthBars.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/narrative/GrowthBars.tsx",
+      "line_count": 170
+    },
+    {
+      "id": "donut-split",
+      "symbol": "donutSplitDef",
+      "name": "DonutSplit",
+      "group": "数据指标",
+      "group_idx": 2,
+      "description": "环形占比 · 各段顺时针依次长出成一个环,念到哪项那段外弹发光、其余压暗,圆心切换成这一项的占比,环外小圆点滑过去指着",
+      "usage": "环形占比 · 各段顺时针长出成环,念到哪项那段外弹发光、圆心切换占比",
+      "trigger": "「整体由这几块组成」「最大的一块占了四成」;2–6 项占比构成,支持逐项聚焦",
+      "key_params": "`kickerEn`/`kickerZh`、`title`、`items`(一行一项`名称:数值`,2–6 项)、`unit`、`centerLabel`、`times`(开始画环秒)、`focusTimes`(每项念到秒`\\",
+      "tags": [
+        "生长描画",
+        "扫过点亮",
+        "滚动计数"
+      ],
+      "defaults_ts": "{\n    ...NV_BASE_DEFAULTS,\n    countUnit: \" 项\",\n    kickerEn: \"BREAKDOWN\",\n    kickerZh: \"构成\",\n    title: \"环形占比:讲清*由哪几块*组成\",\n    items: \"念到哪块亮哪块:42|其余自动压暗:26|圆心显示占比:18|其他:14\",\n    unit: \"%\",\n    centerLabel: \"共\",\n    times: \"0.4\",\n    focusTimes: \"2.2|3.2|4.2|5.2\",\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/narrative/DonutSplit.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/narrative/DonutSplit.tsx",
+      "line_count": 217
+    },
+    {
+      "id": "waterfall-bridge",
+      "symbol": "waterfallBridgeDef",
+      "name": "WaterfallBridge",
+      "group": "数据指标",
+      "group_idx": 2,
+      "description": "瀑布图 · 起点柱升起,每个增项像积木从上方砸下落地回弹、每个减项从水位往下抽走,水位虚线一级级牵过去,最后终点柱发光升起并弹出总变化",
+      "usage": "瀑布图 · 起点柱升起,增项砸下、减项抽走,终点柱发光弹出总变化",
+      "trigger": "「从 100 到 120,中间发生了什么」「增加了这些,又被这些吃掉了」;拆解增减过程,最多 6 步",
+      "key_params": "`kickerEn`/`kickerZh`、`title`、`start`(`名称:数值`)、`steps`(一行一步`名称:+数值/-数值`,最多 6 步)、`endLabel`、`unit`、`times`(起点柱\\",
+      "tags": [
+        "堆叠累积",
+        "生长描画",
+        "滚动计数"
+      ],
+      "defaults_ts": "{\n    ...NV_BASE_DEFAULTS,\n    kickerEn: \"BRIDGE\",\n    kickerZh: \"变化拆解\",\n    title: \"瀑布图:一步步看*差在哪*\",\n    start: \"起点数:100\",\n    steps: \"加项砸下:+38|一级级叠:+12|减项抽走:-21|带正负号:-9\",\n    endLabel: \"终点\",\n    unit: \"\",\n    times: \"0.4|4.6\",\n    stepTimes: \"1.4|2.2|3|3.8\",\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/narrative/WaterfallBridge.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/narrative/WaterfallBridge.tsx",
+      "line_count": 248
+    },
+    {
+      "id": "radar-profile",
+      "symbol": "radarProfileDef",
+      "name": "RadarProfile",
+      "group": "数据指标",
+      "group_idx": 2,
+      "description": "雷达画像 · 网格旋转着展开,主对象的多边形从圆心长出(每个顶点各自弹出带过冲),对比对象的虚线形叠上来;最后差距最大的那根轴闪三下,两顶点间拉出亮杆,轴名旁跳出差值",
+      "usage": "雷达画像 · 网格展开,主对象多边形长出、可叠对比对象并标出差距最大轴",
+      "trigger": "「强在哪、差在哪,一张图看清」「跟对手比这一项差了 30 分」;3–10 个维度对比",
+      "key_params": "`kickerEn`/`kickerZh`、`title`、`axes`(维度名`\\",
+      "tags": [
+        "生长描画",
+        "对撞并置"
+      ],
+      "defaults_ts": "{\n    ...NV_BASE_DEFAULTS,\n    kickerEn: \"PROFILE\",\n    kickerZh: \"能力画像\",\n    title: \"雷达图:强在哪,*差在哪*\",\n    axes: \"填维度名|凸出是强|差最大会闪|凹进是弱|虚线是对比|对比可留空\",\n    nameA: \"主对象\",\n    valuesA: \"86|72|90|58|78|70\",\n    nameB: \"对比对象\",\n    valuesB: \"64|80|62|74|60|76\",\n    max: 100,\n    times: \"0.5|1.9|3.1\",\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/narrative/RadarProfile.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/narrative/RadarProfile.tsx",
+      "line_count": 239
+    },
+    {
+      "id": "waffle-fill",
+      "symbol": "waffleFillDef",
+      "name": "WaffleFill",
+      "group": "数据指标",
+      "group_idx": 2,
+      "description": "百格华夫 · 10×10 方格从底部蛇形灌满,一道水流按类别依次倒进去,每格弹起落位后在水面轻晃,图例数字跟着灌的进度滚;灌完可聚焦某一类,其余压暗",
+      "usage": "百格华夫 · 10×10 方格按类别灌满,图例数字滚动,灌完可聚焦一类",
+      "trigger": "「每 100 个人里有 38 个是这样」「超过三分之一属于这一类」;2–8 类占比直观呈现",
+      "key_params": "`kickerEn`/`kickerZh`、`title`、`items`(一行一类`名称:数值`,2–8 类)、`unit`、`focus`(聚焦第几类,0=不聚焦)、`times`(开始灌\\",
+      "tags": [
+        "堆叠累积",
+        "逐条落位",
+        "滚动计数"
+      ],
+      "defaults_ts": "{\n    ...NV_BASE_DEFAULTS,\n    kickerEn: \"SHARE OF 100\",\n    kickerZh: \"占比\",\n    title: \"百格图:100 个里*占多少*\",\n    items: \"聚焦的这类:38|其余自动压暗:27|按占比灌格子:20|其他:15\",\n    unit: \"%\",\n    focus: 1,\n    times: \"0.5|4\",\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/narrative/WaffleFill.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/narrative/WaffleFill.tsx",
+      "line_count": 239
+    },
+    {
+      "id": "versus-card",
+      "symbol": "versusCardDef",
+      "name": "VersusCard",
+      "group": "对比取舍",
+      "group_idx": 3,
+      "description": "VS 对比卡 · 双卡对撞 + 中央徽章",
+      "usage": "VS 对比卡",
+      "trigger": "二选一对撞:\"主动 vs 被动\"",
+      "key_params": "`aKicker`/`aTitle`/`aSub`、`bKicker`/`bTitle`/`bSub`、`winner`(a/b/none)",
+      "tags": [
+        "对撞并置"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    aKicker: \"主推 · 会点亮\",\n    aTitle: \"选项 A\",\n    aSub: \"胜出的一边高亮\",\n    aAccent: \"blue\",\n    bKicker: \"对照 · 会变灰\",\n    bTitle: \"选项 B\",\n    bSub: \"落败的一边压暗\",\n    winner: \"a\",\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/VersusCard.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/VersusCard.tsx",
+      "line_count": 444
+    },
+    {
+      "id": "quote-lockup",
+      "symbol": "quoteLockupDef",
+      "name": "QuoteLockup",
+      "group": "金句观点",
+      "group_idx": 4,
+      "description": "金句定格卡 · 逐行揭示后定格",
+      "usage": "金句定格卡",
+      "trigger": "多行金句逐行揭示(毛玻璃卡)",
+      "key_params": "`quote`(`\\",
+      "tags": [
+        "逐条落位"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    side: \"right\",\n    quote: \"多行金句|逐行揭示,|停在画面上。\",\n    author: \"— 署名放这里\",\n    accent: \"blue\",\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/QuoteLockup.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/QuoteLockup.tsx",
+      "line_count": 428
+    },
+    {
+      "id": "punch-pill",
+      "symbol": "punchPillDef",
+      "name": "PunchPill",
+      "group": "金句观点",
+      "group_idx": 4,
+      "description": "金句药丸 · 高亮观点定格弹入",
+      "usage": "金句药丸",
+      "trigger": "短金句/设问定格:\"你怎么选?\"",
+      "key_params": "`text`、`position`(bottom/top-left/top-right)",
+      "tags": [
+        "玻璃虚化"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    position: \"bottom\",\n    text: \"一句金句,定格三秒\",\n    accent: \"blue\",\n    icon: \"\",\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/PunchPill.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/PunchPill.tsx",
+      "line_count": 431
+    },
+    {
+      "id": "step-timeline",
+      "symbol": "stepTimelineDef",
+      "name": "StepTimeline",
+      "group": "步骤流程",
+      "group_idx": 5,
+      "description": "步骤时间线卡 · 章节逐句冒出",
+      "usage": "竖排章节卡",
+      "trigger": "本期章节/教程大纲",
+      "key_params": "`title`(`*关键词*`)、`steps`(`\\",
+      "tags": [
+        "逐条落位"
+      ],
+      "defaults_ts": "{\n    theme: \"light\",\n    position: \"right\",\n    title: \"《本期*章节*大纲》\",\n    accent: \"blue\",\n    steps: \"开场钩子|干货主体|结尾升华\",\n    revealed: 2,\n    tagZh: \"教程大纲\",\n    nowZh: \"正在讲\",\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/StepTimeline.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/StepTimeline.tsx",
+      "line_count": 495
+    },
+    {
+      "id": "checklist",
+      "symbol": "checklistDef",
+      "name": "Checklist",
+      "group": "步骤流程",
+      "group_idx": 5,
+      "description": "步骤打勾 · 流程逐项完成打√",
+      "usage": "步骤打勾",
+      "trigger": "流程逐项完成",
+      "key_params": "`title`、`items`(`\\",
+      "tags": [
+        "逐条落位"
+      ],
+      "defaults_ts": "{\n    stepMs: 160,\n    theme: \"dark\",\n    position: \"left\",\n    title: \"步骤打勾\",\n    items: \"列出流程步骤|讲到哪条勾哪条|完成的亮起来|没讲到的先灰着\",\n    checked: 3,\n    accent: \"blue\",\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/Checklist.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/Checklist.tsx",
+      "line_count": 428
+    },
+    {
+      "id": "term-card",
+      "symbol": "termCardDef",
+      "name": "TermCard",
+      "group": "教程标注",
+      "group_idx": 6,
+      "description": "术语解释卡 · 名词 + 一句人话定义",
+      "usage": "术语解释卡",
+      "trigger": "出现术语要解释:Plan模式、MVP…",
+      "key_params": "`en`(英文)、`term`、`def`(一句话定义)、`position`(left/right)",
+      "tags": [
+        "玻璃虚化"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    position: \"right\",\n    en: \"Term Card\",\n    term: \"术语卡\",\n    def: \"视频里蹦出新名词时,用一句话给它下定义。\",\n    accent: \"blue\",\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/TermCard.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/TermCard.tsx",
+      "line_count": 450
+    },
+    {
+      "id": "ui-callout",
+      "symbol": "uiCalloutDef",
+      "name": "UICallout",
+      "group": "教程标注",
+      "group_idx": 6,
+      "description": "界面标注 · 圈住区域 + 引线 + 标签",
+      "usage": "界面标注",
+      "trigger": "讲解界面某区域:\"项目入口在这里\"",
+      "key_params": "`label`、`ringW`/`ringH`(圈大小)、`side`、`offsetX`/`offsetY`(挪到目标位置)",
+      "tags": [
+        "生长描画"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    label: \"圈出界面上的重点\",\n    ringW: 300,\n    ringH: 170,\n    side: \"right\",\n    accent: \"blue\",\n    stepTag: \"auto\",\n    hlWords: \"\",\n    offsetX: -300,\n    offsetY: 0,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/UICallout.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/UICallout.tsx",
+      "line_count": 453
+    },
+    {
+      "id": "blur-text",
+      "symbol": "blurTextDef",
+      "name": "BlurText",
+      "group": "文字进场",
+      "group_idx": 7,
+      "description": "模糊浮现 · 词块从虚焦中逐个清晰",
+      "usage": "模糊浮现",
+      "trigger": "情绪/走心句,词块从虚焦中浮现",
+      "key_params": "`text`(`\\",
+      "tags": [
+        "玻璃虚化",
+        "逐条落位"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    position: \"center\",\n    text: \"走心的句子|从虚焦里|*慢慢浮现*\",\n    staggerMs: 420,\n    accent: \"blue\",\n    ...GLASS_DEFAULTS,\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/BlurText.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/BlurText.tsx",
+      "line_count": 454
+    },
+    {
+      "id": "type-shift",
+      "symbol": "typeShiftDef",
+      "name": "TypeShift",
+      "group": "文字进场",
+      "group_idx": 7,
+      "description": "排版流 · 草稿错落 → 啪地重排成版式",
+      "usage": "排版流",
+      "trigger": "结尾升华/多行金句",
+      "key_params": "`lines`(`\\",
+      "tags": [
+        "聚散飞行"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    position: \"center\",\n    lines: \"把结尾的升华放在这里|它会一行一行铺开|*停在最重的那一句|— 小字署名收尾\",\n    shiftAtMs: 1600,\n    draftTag: \"DRAFT · v0.3\",\n    accent: \"blue\",\n    ...GLASS_DEFAULTS,\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/TypeShift.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/TypeShift.tsx",
+      "line_count": 532
+    },
+    {
+      "id": "entity-chips",
+      "symbol": "entityChipsDef",
+      "name": "EntityChips",
+      "group": "人物锚定",
+      "group_idx": 8,
+      "description": "实体名牌 · 人物/公司锚定牌,滑入后常驻",
+      "usage": "实体名牌:白牌(机构)+黑牌(人物·头衔)依次滑入后常驻,可带侧注(股票代码/身份)",
+      "trigger": "讲到具体的人/公司/产品时钉一排名牌锚定,整段讨论期间不撤,观众随时知道\"在说谁\"",
+      "key_params": "`chips`(一行一块:`light/dark\\",
+      "tags": [
+        "逐条落位"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    position: \"left\",\n    chips: \"light|白牌写机构名|EN OR ROLE\\ndark|黑牌写人名|头衔 · 点缀色\",\n    note: \"侧注上行|下行写代码或身份\",\n    stepMs: 500,\n    vsText: \"VS\",\n    accent: \"blue\",\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/EntityChips.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/EntityChips.tsx",
+      "line_count": 504
+    },
+    {
+      "id": "focus-card",
+      "symbol": "focusCardDef",
+      "name": "FocusCard",
+      "group": "场景 · 运镜",
+      "group_idx": 9,
+      "description": "人物聚焦运镜 · 口播缩进左框 + 要点逐条弹入",
+      "usage": "人物聚焦运镜",
+      "trigger": "抛出本段 2-3 个要点/议题的时刻:口播缩进一侧圆角框,另一侧要点逐条弹入(或留白叠其他卡)",
+      "key_params": "`bg`(cream米色/mist雾白/dark暗色)、`side`(left/right;right=口播缩右、左侧留白可叠动效卡)、`items`(`\\",
+      "tags": [
+        "取景重构",
+        "逐条落位"
+      ],
+      "defaults_ts": "{\n    theme: \"light\",\n    bg: \"cream\",\n    side: \"left\",\n    items: \"本段要点一|本段要点二\",\n    stepMs: 600,\n    camSrc: \"\",\n    accent: \"blue\",\n    showRing: true,\n    camDX: 0,\n    camDY: 0,\n    camW: 700,\n    camH: 700,\n    eyebrow: \"这一段 · 重点\",\n    camSize: 100,\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/FocusCard.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/FocusCard.tsx",
+      "line_count": 400
+    },
+    {
+      "id": "terminal-3d",
+      "symbol": "terminal3DDef",
+      "name": "Terminal3D",
+      "group": "场景 · B-roll",
+      "group_idx": 10,
+      "description": "3D 终端打字机 · 多色逐字打命令",
+      "usage": "3D 终端打字机",
+      "trigger": "讲命令行/代码执行过程;**模拟和 AI 的拉扯对话**(\"改→不对→再改→✗还是不对\"逐字打出,痛点共鸣神器,可当人物背景板:剪映智能抠像把人叠回终端上层)",
+      "key_params": "`file`(标题栏)、`lines`(`\\",
+      "tags": [
+        "3D 浮屏",
+        "生长描画"
+      ],
+      "defaults_ts": "{\n    theme: \"dark\",\n    position: \"center\",\n    file: \"demo — 终端演示\",\n    lines:\n      \"$ 敲一条命令 --带参数|# 注释:说明这一步在干嘛|❯ 执行过程逐字打出 ...|✓ 结果一行,绿勾收尾\",\n    cps: 26,\n    ...OFFSET_DEFAULTS,\n  }",
+      "rel_source_path": "components/yiyizhiou-overlay/hud/Terminal3D.tsx",
+      "github_url": "https://github.com/jeszhou/overlay-studio/blob/main/motion-playground/src/effects/hud/Terminal3D.tsx",
+      "line_count": 548
+    }
+  ]
+}

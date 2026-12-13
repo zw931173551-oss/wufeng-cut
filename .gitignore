@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+.kb-sync-state.json
+**/motion-library/sync-reports/
+**/motion-library/_待入库对标/
+**/motion-library/bgm/The-King-Paperman.m4a
+**/scripts/inspect_stills
+**/scripts/fill_matting_30fps
+**/scripts/face_zoom_crop
+**/scripts/ocr_caption_strip

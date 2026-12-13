@@ -1,0 +1,30 @@
+{
+  "platform": "douyin_only",
+  "forbid_overseas": true,
+  "schedule": "daily 21:30",
+  "notes": "仅从抖音平台每日增量巡检核心对标账号（支持填入个人对标博主的抖音主页链接或把单条作品分享口令/本地MP4丢入 _待入库对标/），有更新才抓取拆解，提炼好用的无真人纯代码 TSX 留作己用后用完即焚，严禁绕过验证码或访问外网。",
+  "creators": [
+    {
+      "id": "dy-1",
+      "name": "柱子哥TzFilm",
+      "douyin_profile_url": "",
+      "sample_url": "https://v.douyin.com/OFjII2JXjr8/",
+      "focus": "实景三层空间大字夹层、两拍垂向补偿空间抽离、2-3秒高密度信息差节奏"
+    },
+    {
+      "id": "dy-2",
+      "name": "一页枝鸥",
+      "douyin_profile_url": "",
+      "sample_url": "https://v.douyin.com/GN48-dwfozY/",
+      "focus": "真人口播与空间动效光影遮挡融合、先露结果再拆过程、HUD叙事叠层"
+    },
+    {
+      "id": "dy-3",
+      "name": "浙大猫学长",
+      "douyin_id": "zjucat7",
+      "douyin_profile_url": "https://www.douyin.com/user/MS4wLjABAAAA_gr4GldpYARx-VmGCOQrqhgxR4RNkMctuViE-QegVCvByxWkIHDaESG9tKagAY_H",
+      "sample_url": "https://v.douyin.com/-xIstbyjO7A/",
+      "focus": "全画幅1080×1440对称叙事、3D屏摄透视聚焦推镜、实证原文荧光标注与双卡对比"
+    }
+  ]
+}

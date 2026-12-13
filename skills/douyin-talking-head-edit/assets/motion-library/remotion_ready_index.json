@@ -1,0 +1,968 @@
+{
+  "schema": 1,
+  "version": "4.3",
+  "updated_at": "2026-12-13 23:25",
+  "counts": {
+    "total_ready": 52,
+    "ddde_styles": 6,
+    "tzfilm_pure": 6,
+    "zjucat_pure": 5,
+    "whitemodels": 10,
+    "yiyizhiou_overlay": 25,
+    "absorbed_custom": 0,
+    "bgm_tracks": 3,
+    "sfx_tactile_custom": 6,
+    "sfx_riser": 7,
+    "sfx_impact": 10,
+    "sfx_whoosh_glitch": 13,
+    "sfx_uisfx_modern": 312
+  },
+  "banned_components": [
+    "CatColorizeReveal",
+    "split-half",
+    "FlexibleCoverLayouts"
+  ],
+  "inspiration_only_families": [
+    "oss_motion_primitives",
+    "adunext_open",
+    "fredtalk_open",
+    "zjucat_open"
+  ],
+  "ready_components": [
+    {
+      "name": "DddeGoogleOrbStage",
+      "family": "ddde_styles",
+      "render_mode": "jsx",
+      "title": "六大高级风格 · 谷歌光团流体聚光",
+      "style_key": "google-orb",
+      "style_name": "谷歌光团",
+      "suggested_slots": [
+        "开场引子",
+        "核心总览",
+        "概念拆解"
+      ],
+      "code_rel_path": "components/ddde-styles/DddeGoogleOrbStage.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "DddeCyberHologramStage",
+      "family": "ddde_styles",
+      "render_mode": "jsx",
+      "title": "六大高级风格 · 赛博全息 HUD 实拍透视",
+      "style_key": "cyber-hologram",
+      "style_name": "赛博全息",
+      "suggested_slots": [
+        "真机实拍",
+        "参数核验",
+        "指标监控"
+      ],
+      "code_rel_path": "components/ddde-styles/DddeCyberHologramStage.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "DddeMacro3DStage",
+      "family": "ddde_styles",
+      "render_mode": "jsx",
+      "title": "六大高级风格 · 3D 微距散景芯片刻度台",
+      "style_key": "macro-3d",
+      "style_name": "3D微距",
+      "suggested_slots": [
+        "容量翻倍",
+        "指标对比",
+        "技术核验"
+      ],
+      "code_rel_path": "components/ddde-styles/DddeMacro3DStage.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "DddeAnimeImpactStage",
+      "family": "ddde_styles",
+      "render_mode": "jsx",
+      "title": "六大高级风格 · 日系动漫漫格速度线",
+      "style_key": "anime-impact",
+      "style_name": "日系动漫",
+      "suggested_slots": [
+        "痛点反转",
+        "高能实拍",
+        "核心功能触发"
+      ],
+      "code_rel_path": "components/ddde-styles/DddeAnimeImpactStage.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "DddeOneTakeFlowStage",
+      "family": "ddde_styles",
+      "render_mode": "jsx",
+      "title": "六大高级风格 · 一镜到底连续三维运镜流",
+      "style_key": "one-take",
+      "style_name": "一镜到底",
+      "suggested_slots": [
+        "工作流串联",
+        "分支调度",
+        "步骤闭环"
+      ],
+      "code_rel_path": "components/ddde-styles/DddeOneTakeFlowStage.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "DddeAiRealityBridgeStage",
+      "family": "ddde_styles",
+      "render_mode": "jsx",
+      "title": "六大高级风格 · AI 接现实虚实 AR 桥接",
+      "style_key": "ai-reality",
+      "style_name": "AI接现实",
+      "suggested_slots": [
+        "实拍破框",
+        "多特征收拢",
+        "AR虚实融合"
+      ],
+      "code_rel_path": "components/ddde-styles/DddeAiRealityBridgeStage.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "TzDepthHeroWord",
+      "family": "tzfilm_pure",
+      "render_mode": "jsx",
+      "title": "柱子哥纯粹 · 空间大字前后景深槽",
+      "code_rel_path": "components/tzfilm-pure/TzDepthHeroWord.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "TzBranchNodeTree",
+      "family": "tzfilm_pure",
+      "render_mode": "jsx",
+      "title": "柱子哥纯粹 · 树状流光分支动态展开",
+      "code_rel_path": "components/tzfilm-pure/TzBranchNodeTree.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "TzCommentBarrageWall",
+      "family": "tzfilm_pure",
+      "render_mode": "jsx",
+      "title": "柱子哥纯粹 · 命令行触发评论/信号弹幕聚合墙",
+      "code_rel_path": "components/tzfilm-pure/TzCommentBarrageWall.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "TzPlatformCompareMatrix",
+      "family": "tzfilm_pure",
+      "render_mode": "jsx",
+      "title": "柱子哥纯粹 · 多平台/多工具横纵矩阵对照",
+      "code_rel_path": "components/tzfilm-pure/TzPlatformCompareMatrix.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "TzIsometricWorkflowDeck",
+      "family": "tzfilm_pure",
+      "render_mode": "jsx",
+      "title": "柱子哥纯粹 · 3D 等轴测浮空工作流立体平台",
+      "code_rel_path": "components/tzfilm-pure/TzIsometricWorkflowDeck.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "TzDualTimelineSplit",
+      "family": "tzfilm_pure",
+      "render_mode": "jsx",
+      "title": "柱子哥纯粹 · 新旧路线双轨对撞与耗时锐减",
+      "code_rel_path": "components/tzfilm-pure/TzDualTimelineSplit.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "CatFisheyeFocusZoom",
+      "family": "zjucat_pure",
+      "render_mode": "jsx",
+      "title": "猫学长纯粹 · 3D屏摄透视聚焦推镜与荧光标注",
+      "code_rel_path": "components/zjucat-pure/CatFisheyeFocusZoom.tsx",
+      "is_capture_shell": true
+    },
+    {
+      "name": "CatRulerTimeline",
+      "family": "zjucat_pure",
+      "render_mode": "jsx",
+      "title": "猫学长纯粹 · 全画幅对称游标刻度与圆周表盘轮",
+      "code_rel_path": "components/zjucat-pure/CatRulerTimeline.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "CatCommandDispatchFlow",
+      "family": "zjucat_pure",
+      "render_mode": "jsx",
+      "title": "猫学长纯粹 · CLI命令输入 + 彩色节点连线调度流",
+      "code_rel_path": "components/zjucat-pure/CatCommandDispatchFlow.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "CatSpotlightHeadline",
+      "family": "zjucat_pure",
+      "render_mode": "jsx",
+      "title": "猫学长纯粹 · 暗场摆动聚光灯 & 纸面景深虚化大字",
+      "code_rel_path": "components/zjucat-pure/CatSpotlightHeadline.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "CatEditorialProofCut",
+      "family": "zjucat_pure",
+      "render_mode": "jsx",
+      "title": "猫学长纯粹 · 编辑部实证原文高亮 + 中文译注压条 + 双卡对比",
+      "code_rel_path": "components/zjucat-pure/CatEditorialProofCut.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "WmFiveCardCascade",
+      "family": "whitemodels",
+      "render_mode": "jsx",
+      "title": "5 层 3D 卡片错峰阶梯叠落与上补",
+      "code_rel_path": "components/whitemodels/WmFiveCardCascade.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "WmThreeMagneticCollect",
+      "family": "whitemodels",
+      "render_mode": "jsx",
+      "title": "多步卡弹入与磁吸收拢成整叠",
+      "code_rel_path": "components/whitemodels/WmThreeMagneticCollect.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "WmTaskCubeSplit",
+      "family": "whitemodels",
+      "render_mode": "jsx",
+      "title": "任务魔方 4 块十字裂解 + 动态连线",
+      "code_rel_path": "components/whitemodels/WmTaskCubeSplit.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "WmVerifyScanner",
+      "family": "whitemodels",
+      "render_mode": "jsx",
+      "title": "AI 交付扫光验真面板",
+      "code_rel_path": "components/whitemodels/WmVerifyScanner.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "WmScatteredToFolder",
+      "family": "whitemodels",
+      "render_mode": "jsx",
+      "title": "多张散乱卡片弧线吸入顺手卡夹",
+      "code_rel_path": "components/whitemodels/WmScatteredToFolder.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "WmWordToppleGround",
+      "family": "whitemodels",
+      "render_mode": "jsx",
+      "title": "大词立弹→绕 X 轴倒地成透视底座",
+      "code_rel_path": "components/whitemodels/WmWordToppleGround.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "WmTzTiltedPages",
+      "family": "whitemodels",
+      "render_mode": "jsx",
+      "title": "3D 斜角多层真页面纵深轮播（吸收柱子哥）",
+      "code_rel_path": "components/whitemodels/WmTzTiltedPages.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "WmFredMultiwinConverge",
+      "family": "whitemodels",
+      "render_mode": "jsx",
+      "title": "5 散窗挤拢收敛成 1 条核心指令（吸收 FredTalk）",
+      "code_rel_path": "components/whitemodels/WmFredMultiwinConverge.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "WmWordOrbitRing",
+      "family": "whitemodels",
+      "render_mode": "jsx",
+      "title": "关键词 3D 椭圆轨道前后穿梭（一页枝鸥同款）",
+      "code_rel_path": "components/whitemodels/WmWordOrbitRing.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "WmFillCollapseObject",
+      "family": "whitemodels",
+      "render_mode": "jsx",
+      "title": "满屏矩阵色块急剧坍缩凝结为结论卡（一页枝鸥同款）",
+      "code_rel_path": "components/whitemodels/WmFillCollapseObject.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "ChapterBar",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "chapterBarDef",
+      "aliases": [
+        "chapterBarDef"
+      ],
+      "title": "常驻章节导航 · 顶部全程在场的本期地图",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/ChapterBar.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "PinBoard",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "pinBoardDef",
+      "aliases": [
+        "pinBoardDef"
+      ],
+      "title": "要点钉板 · 讲过的要点逐条钉在角落,全程不消失",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/PinBoard.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "CaptionTrack",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "captionTrackDef",
+      "aliases": [
+        "captionTrackDef"
+      ],
+      "title": "常驻双语字幕 · 中文主行 + 英文小字 + 关键词点亮",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/CaptionTrack.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "StatProof",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "statProofDef",
+      "aliases": [
+        "statProofDef"
+      ],
+      "title": "数字实证 · 巨号滚动计数 + 双语注脚",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/StatProof.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "RingMetric",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "ringMetricDef",
+      "aliases": [
+        "ringMetricDef"
+      ],
+      "title": "指标环 · 圆环进度 + 数字滚动",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/RingMetric.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "Odometer",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "odometerDef",
+      "aliases": [
+        "odometerDef"
+      ],
+      "title": "翻牌计数器 · 每位数字滚轮到位",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/Odometer.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "RankBars",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "rankBarsDef",
+      "aliases": [
+        "rankBarsDef"
+      ],
+      "title": "数据排名条 · 条形生长 + 数值滚动",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/RankBars.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "GrowthCurve",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "growthCurveDef",
+      "aliases": [
+        "growthCurveDef"
+      ],
+      "title": "增长曲线 · 平滑曲线动画画出+渐变面积,峰值滚动计数",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/GrowthCurve.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "GrowthBars",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "growthBarsDef",
+      "aliases": [
+        "growthBarsDef"
+      ],
+      "title": "前后两柱 + 涨幅 · 一根灰柱「之前」、一根强调色柱「之后」长上去,数字跟着滚;两柱之间虚线弧箭头 + 贴纸「翻了一倍多」;右边一列要点胶囊依次亮起,最后一颗用强调色 —— 讲一个比例前后变了多少、多出来的花在哪",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/narrative/GrowthBars.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "DonutSplit",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "donutSplitDef",
+      "aliases": [
+        "donutSplitDef"
+      ],
+      "title": "环形占比 · 各段顺时针依次长出成一个环,念到哪项那段外弹发光、其余压暗,圆心切换成这一项的占比,环外小圆点滑过去指着",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/narrative/DonutSplit.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "WaterfallBridge",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "waterfallBridgeDef",
+      "aliases": [
+        "waterfallBridgeDef"
+      ],
+      "title": "瀑布图 · 起点柱升起,每个增项像积木从上方砸下落地回弹、每个减项从水位往下抽走,水位虚线一级级牵过去,最后终点柱发光升起并弹出总变化",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/narrative/WaterfallBridge.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "RadarProfile",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "radarProfileDef",
+      "aliases": [
+        "radarProfileDef"
+      ],
+      "title": "雷达画像 · 网格旋转着展开,主对象的多边形从圆心长出(每个顶点各自弹出带过冲),对比对象的虚线形叠上来;最后差距最大的那根轴闪三下,两顶点间拉出亮杆,轴名旁跳出差值",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/narrative/RadarProfile.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "WaffleFill",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "waffleFillDef",
+      "aliases": [
+        "waffleFillDef"
+      ],
+      "title": "百格华夫 · 10×10 方格从底部蛇形灌满,一道水流按类别依次倒进去,每格弹起落位后在水面轻晃,图例数字跟着灌的进度滚;灌完可聚焦某一类,其余压暗",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/narrative/WaffleFill.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "VersusCard",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "versusCardDef",
+      "aliases": [
+        "versusCardDef"
+      ],
+      "title": "VS 对比卡 · 双卡对撞 + 中央徽章",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/VersusCard.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "QuoteLockup",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "quoteLockupDef",
+      "aliases": [
+        "quoteLockupDef"
+      ],
+      "title": "金句定格卡 · 逐行揭示后定格",
+      "code_rel_path": "components/yiyizhiou-overlay/QuoteLockup.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "PunchPill",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "punchPillDef",
+      "aliases": [
+        "punchPillDef"
+      ],
+      "title": "金句药丸 · 高亮观点定格弹入",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/PunchPill.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "StepTimeline",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "stepTimelineDef",
+      "aliases": [
+        "stepTimelineDef"
+      ],
+      "title": "步骤时间线卡 · 章节逐句冒出",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/StepTimeline.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "Checklist",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "checklistDef",
+      "aliases": [
+        "checklistDef"
+      ],
+      "title": "步骤打勾 · 流程逐项完成打√",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/Checklist.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "TermCard",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "termCardDef",
+      "aliases": [
+        "termCardDef"
+      ],
+      "title": "术语解释卡 · 名词 + 一句人话定义",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/TermCard.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "UICallout",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "uiCalloutDef",
+      "aliases": [
+        "uiCalloutDef"
+      ],
+      "title": "界面标注 · 圈住区域 + 引线 + 标签",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/UICallout.tsx",
+      "is_capture_shell": true
+    },
+    {
+      "name": "BlurText",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "blurTextDef",
+      "aliases": [
+        "blurTextDef"
+      ],
+      "title": "模糊浮现 · 词块从虚焦中逐个清晰",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/BlurText.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "TypeShift",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "typeShiftDef",
+      "aliases": [
+        "typeShiftDef"
+      ],
+      "title": "排版流 · 草稿错落 → 啪地重排成版式",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/TypeShift.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "EntityChips",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "entityChipsDef",
+      "aliases": [
+        "entityChipsDef"
+      ],
+      "title": "实体名牌 · 人物/公司锚定牌,滑入后常驻",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/EntityChips.tsx",
+      "is_capture_shell": false
+    },
+    {
+      "name": "FocusCard",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "focusCardDef",
+      "aliases": [
+        "focusCardDef"
+      ],
+      "title": "人物聚焦运镜 · 口播缩进左框 + 要点逐条弹入",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/FocusCard.tsx",
+      "is_capture_shell": true
+    },
+    {
+      "name": "Terminal3D",
+      "family": "yiyizhiou_overlay",
+      "render_mode": "yiyizhiou_slot",
+      "def_symbol": "terminal3DDef",
+      "aliases": [
+        "terminal3DDef"
+      ],
+      "title": "3D 终端打字机 · 多色逐字打命令",
+      "code_rel_path": "components/yiyizhiou-overlay/hud/Terminal3D.tsx",
+      "is_capture_shell": false
+    }
+  ],
+  "bgm_pool": [
+    {
+      "name": "crisp_studio_108bpm.m4a",
+      "rel_path": "bgm/crisp_studio_108bpm.m4a",
+      "size_bytes": 3575170
+    },
+    {
+      "name": "neon_pulse_128bpm.m4a",
+      "rel_path": "bgm/neon_pulse_128bpm.m4a",
+      "size_bytes": 3622255
+    },
+    {
+      "name": "silicon_flow_118bpm.m4a",
+      "rel_path": "bgm/silicon_flow_118bpm.m4a",
+      "size_bytes": 3614892
+    }
+  ],
+  "sfx_layers": {
+    "tactile_custom": [
+      "sfx/custom/card_flip_crisp.wav",
+      "sfx/custom/card_stack_collect.wav",
+      "sfx/custom/soft_air_brush.wav",
+      "sfx/custom/subtle_pencil_cross.wav",
+      "sfx/custom/warm_glass_tick.wav",
+      "sfx/custom/wood_marimba_tap.wav"
+    ],
+    "riser": [
+      "sfx/yiyizhiou/rise.mp3",
+      "sfx/energy/riser/riser_air_build.wav",
+      "sfx/energy/riser/riser_cyber_pulse.wav",
+      "sfx/energy/riser/riser_glitch_up.wav",
+      "sfx/energy/riser/riser_sub_sweep.wav",
+      "sfx/energy/riser/riser_synth_climb.wav",
+      "sfx/energy/riser/riser_tension_shimmer.wav"
+    ],
+    "impact": [
+      "sfx/yiyizhiou/hit-soft.mp3",
+      "sfx/yiyizhiou/impact.mp3",
+      "sfx/procedural/book_slam.wav",
+      "sfx/procedural/stamp_thud.wav",
+      "sfx/energy/impact/impact_bass_slam.wav",
+      "sfx/energy/impact/impact_cinematic_drop.wav",
+      "sfx/energy/impact/impact_metal_clang.wav",
+      "sfx/energy/impact/impact_punch_hit.wav",
+      "sfx/energy/impact/impact_snare_crack.wav",
+      "sfx/energy/impact/impact_sub_boom.wav"
+    ],
+    "whoosh_glitch": [
+      "sfx/yiyizhiou/glitch.mp3",
+      "sfx/yiyizhiou/pop-cluster.mp3",
+      "sfx/yiyizhiou/shutter.mp3",
+      "sfx/yiyizhiou/whoosh-soft.mp3",
+      "sfx/yiyizhiou/whoosh.mp3",
+      "sfx/procedural/whoosh_chapter.wav",
+      "sfx/procedural/whoosh_in.wav",
+      "sfx/energy/whoosh_glitch/glitch_data_burst.wav",
+      "sfx/energy/whoosh_glitch/glitch_stutter_cut.wav",
+      "sfx/energy/whoosh_glitch/shutter_snap_burst.wav",
+      "sfx/energy/whoosh_glitch/whoosh_air_cut.wav",
+      "sfx/energy/whoosh_glitch/whoosh_cyber_zip.wav",
+      "sfx/energy/whoosh_glitch/whoosh_whip_fast.wav"
+    ],
+    "uisfx_modern": [
+      "sfx/uisfx/cinematic/achievement.mp3",
+      "sfx/uisfx/cinematic/add-to-cart.mp3",
+      "sfx/uisfx/cinematic/back.mp3",
+      "sfx/uisfx/cinematic/badge.mp3",
+      "sfx/uisfx/cinematic/blocked.mp3",
+      "sfx/uisfx/cinematic/bonus.mp3",
+      "sfx/uisfx/cinematic/cancel.mp3",
+      "sfx/uisfx/cinematic/check.mp3",
+      "sfx/uisfx/cinematic/checkout.mp3",
+      "sfx/uisfx/cinematic/checkpoint.mp3",
+      "sfx/uisfx/cinematic/close.mp3",
+      "sfx/uisfx/cinematic/collapse.mp3",
+      "sfx/uisfx/cinematic/complete.mp3",
+      "sfx/uisfx/cinematic/connect.mp3",
+      "sfx/uisfx/cinematic/connecting.mp3",
+      "sfx/uisfx/cinematic/copy.mp3",
+      "sfx/uisfx/cinematic/coupon.mp3",
+      "sfx/uisfx/cinematic/delete.mp3",
+      "sfx/uisfx/cinematic/deselect.mp3",
+      "sfx/uisfx/cinematic/disconnect.mp3",
+      "sfx/uisfx/cinematic/double-click.mp3",
+      "sfx/uisfx/cinematic/drag-start.mp3",
+      "sfx/uisfx/cinematic/drop.mp3",
+      "sfx/uisfx/cinematic/error.mp3",
+      "sfx/uisfx/cinematic/expand.mp3",
+      "sfx/uisfx/cinematic/focus.mp3",
+      "sfx/uisfx/cinematic/forward.mp3",
+      "sfx/uisfx/cinematic/hover.mp3",
+      "sfx/uisfx/cinematic/info.mp3",
+      "sfx/uisfx/cinematic/invalid-drop.mp3",
+      "sfx/uisfx/cinematic/level-up.mp3",
+      "sfx/uisfx/cinematic/loading.mp3",
+      "sfx/uisfx/cinematic/lock.mp3",
+      "sfx/uisfx/cinematic/long-press.mp3",
+      "sfx/uisfx/cinematic/mention.mp3",
+      "sfx/uisfx/cinematic/notification.mp3",
+      "sfx/uisfx/cinematic/open.mp3",
+      "sfx/uisfx/cinematic/paste.mp3",
+      "sfx/uisfx/cinematic/pause.mp3",
+      "sfx/uisfx/cinematic/play.mp3",
+      "sfx/uisfx/cinematic/press.mp3",
+      "sfx/uisfx/cinematic/processing.mp3",
+      "sfx/uisfx/cinematic/progress-step.mp3",
+      "sfx/uisfx/cinematic/purchase.mp3",
+      "sfx/uisfx/cinematic/queued.mp3",
+      "sfx/uisfx/cinematic/reaction.mp3",
+      "sfx/uisfx/cinematic/receive.mp3",
+      "sfx/uisfx/cinematic/recording.mp3",
+      "sfx/uisfx/cinematic/redo.mp3",
+      "sfx/uisfx/cinematic/refund.mp3",
+      "sfx/uisfx/cinematic/release.mp3",
+      "sfx/uisfx/cinematic/remove-from-cart.mp3",
+      "sfx/uisfx/cinematic/reorder.mp3",
+      "sfx/uisfx/cinematic/retry.mp3",
+      "sfx/uisfx/cinematic/reward.mp3",
+      "sfx/uisfx/cinematic/scanning.mp3",
+      "sfx/uisfx/cinematic/seek.mp3",
+      "sfx/uisfx/cinematic/select.mp3",
+      "sfx/uisfx/cinematic/send.mp3",
+      "sfx/uisfx/cinematic/skip-next.mp3",
+      "sfx/uisfx/cinematic/skip-previous.mp3",
+      "sfx/uisfx/cinematic/sleep.mp3",
+      "sfx/uisfx/cinematic/snap.mp3",
+      "sfx/uisfx/cinematic/start.mp3",
+      "sfx/uisfx/cinematic/stop.mp3",
+      "sfx/uisfx/cinematic/streak.mp3",
+      "sfx/uisfx/cinematic/streaming.mp3",
+      "sfx/uisfx/cinematic/success.mp3",
+      "sfx/uisfx/cinematic/swipe.mp3",
+      "sfx/uisfx/cinematic/toggle-off.mp3",
+      "sfx/uisfx/cinematic/toggle-on.mp3",
+      "sfx/uisfx/cinematic/typing.mp3",
+      "sfx/uisfx/cinematic/uncheck.mp3",
+      "sfx/uisfx/cinematic/undo.mp3",
+      "sfx/uisfx/cinematic/unlock.mp3",
+      "sfx/uisfx/cinematic/volume-change.mp3",
+      "sfx/uisfx/cinematic/wake.mp3",
+      "sfx/uisfx/cinematic/warning.mp3",
+      "sfx/uisfx/glass/achievement.mp3",
+      "sfx/uisfx/glass/add-to-cart.mp3",
+      "sfx/uisfx/glass/back.mp3",
+      "sfx/uisfx/glass/badge.mp3",
+      "sfx/uisfx/glass/blocked.mp3",
+      "sfx/uisfx/glass/bonus.mp3",
+      "sfx/uisfx/glass/cancel.mp3",
+      "sfx/uisfx/glass/check.mp3",
+      "sfx/uisfx/glass/checkout.mp3",
+      "sfx/uisfx/glass/checkpoint.mp3",
+      "sfx/uisfx/glass/close.mp3",
+      "sfx/uisfx/glass/collapse.mp3",
+      "sfx/uisfx/glass/complete.mp3",
+      "sfx/uisfx/glass/connect.mp3",
+      "sfx/uisfx/glass/connecting.mp3",
+      "sfx/uisfx/glass/copy.mp3",
+      "sfx/uisfx/glass/coupon.mp3",
+      "sfx/uisfx/glass/delete.mp3",
+      "sfx/uisfx/glass/deselect.mp3",
+      "sfx/uisfx/glass/disconnect.mp3",
+      "sfx/uisfx/glass/double-click.mp3",
+      "sfx/uisfx/glass/drag-start.mp3",
+      "sfx/uisfx/glass/drop.mp3",
+      "sfx/uisfx/glass/error.mp3",
+      "sfx/uisfx/glass/expand.mp3",
+      "sfx/uisfx/glass/focus.mp3",
+      "sfx/uisfx/glass/forward.mp3",
+      "sfx/uisfx/glass/hover.mp3",
+      "sfx/uisfx/glass/info.mp3",
+      "sfx/uisfx/glass/invalid-drop.mp3",
+      "sfx/uisfx/glass/level-up.mp3",
+      "sfx/uisfx/glass/loading.mp3",
+      "sfx/uisfx/glass/lock.mp3",
+      "sfx/uisfx/glass/long-press.mp3",
+      "sfx/uisfx/glass/mention.mp3",
+      "sfx/uisfx/glass/notification.mp3",
+      "sfx/uisfx/glass/open.mp3",
+      "sfx/uisfx/glass/paste.mp3",
+      "sfx/uisfx/glass/pause.mp3",
+      "sfx/uisfx/glass/play.mp3",
+      "sfx/uisfx/glass/press.mp3",
+      "sfx/uisfx/glass/processing.mp3",
+      "sfx/uisfx/glass/progress-step.mp3",
+      "sfx/uisfx/glass/purchase.mp3",
+      "sfx/uisfx/glass/queued.mp3",
+      "sfx/uisfx/glass/reaction.mp3",
+      "sfx/uisfx/glass/receive.mp3",
+      "sfx/uisfx/glass/recording.mp3",
+      "sfx/uisfx/glass/redo.mp3",
+      "sfx/uisfx/glass/refund.mp3",
+      "sfx/uisfx/glass/release.mp3",
+      "sfx/uisfx/glass/remove-from-cart.mp3",
+      "sfx/uisfx/glass/reorder.mp3",
+      "sfx/uisfx/glass/retry.mp3",
+      "sfx/uisfx/glass/reward.mp3",
+      "sfx/uisfx/glass/scanning.mp3",
+      "sfx/uisfx/glass/seek.mp3",
+      "sfx/uisfx/glass/select.mp3",
+      "sfx/uisfx/glass/send.mp3",
+      "sfx/uisfx/glass/skip-next.mp3",
+      "sfx/uisfx/glass/skip-previous.mp3",
+      "sfx/uisfx/glass/sleep.mp3",
+      "sfx/uisfx/glass/snap.mp3",
+      "sfx/uisfx/glass/start.mp3",
+      "sfx/uisfx/glass/stop.mp3",
+      "sfx/uisfx/glass/streak.mp3",
+      "sfx/uisfx/glass/streaming.mp3",
+      "sfx/uisfx/glass/success.mp3",
+      "sfx/uisfx/glass/swipe.mp3",
+      "sfx/uisfx/glass/toggle-off.mp3",
+      "sfx/uisfx/glass/toggle-on.mp3",
+      "sfx/uisfx/glass/typing.mp3",
+      "sfx/uisfx/glass/uncheck.mp3",
+      "sfx/uisfx/glass/undo.mp3",
+      "sfx/uisfx/glass/unlock.mp3",
+      "sfx/uisfx/glass/volume-change.mp3",
+      "sfx/uisfx/glass/wake.mp3",
+      "sfx/uisfx/glass/warning.mp3",
+      "sfx/uisfx/soft/achievement.mp3",
+      "sfx/uisfx/soft/add-to-cart.mp3",
+      "sfx/uisfx/soft/back.mp3",
+      "sfx/uisfx/soft/badge.mp3",
+      "sfx/uisfx/soft/blocked.mp3",
+      "sfx/uisfx/soft/bonus.mp3",
+      "sfx/uisfx/soft/cancel.mp3",
+      "sfx/uisfx/soft/check.mp3",
+      "sfx/uisfx/soft/checkout.mp3",
+      "sfx/uisfx/soft/checkpoint.mp3",
+      "sfx/uisfx/soft/close.mp3",
+      "sfx/uisfx/soft/collapse.mp3",
+      "sfx/uisfx/soft/complete.mp3",
+      "sfx/uisfx/soft/connect.mp3",
+      "sfx/uisfx/soft/connecting.mp3",
+      "sfx/uisfx/soft/copy.mp3",
+      "sfx/uisfx/soft/coupon.mp3",
+      "sfx/uisfx/soft/delete.mp3",
+      "sfx/uisfx/soft/deselect.mp3",
+      "sfx/uisfx/soft/disconnect.mp3",
+      "sfx/uisfx/soft/double-click.mp3",
+      "sfx/uisfx/soft/drag-start.mp3",
+      "sfx/uisfx/soft/drop.mp3",
+      "sfx/uisfx/soft/error.mp3",
+      "sfx/uisfx/soft/expand.mp3",
+      "sfx/uisfx/soft/focus.mp3",
+      "sfx/uisfx/soft/forward.mp3",
+      "sfx/uisfx/soft/hover.mp3",
+      "sfx/uisfx/soft/info.mp3",
+      "sfx/uisfx/soft/invalid-drop.mp3",
+      "sfx/uisfx/soft/level-up.mp3",
+      "sfx/uisfx/soft/loading.mp3",
+      "sfx/uisfx/soft/lock.mp3",
+      "sfx/uisfx/soft/long-press.mp3",
+      "sfx/uisfx/soft/mention.mp3",
+      "sfx/uisfx/soft/notification.mp3",
+      "sfx/uisfx/soft/open.mp3",
+      "sfx/uisfx/soft/paste.mp3",
+      "sfx/uisfx/soft/pause.mp3",
+      "sfx/uisfx/soft/play.mp3",
+      "sfx/uisfx/soft/press.mp3",
+      "sfx/uisfx/soft/processing.mp3",
+      "sfx/uisfx/soft/progress-step.mp3",
+      "sfx/uisfx/soft/purchase.mp3",
+      "sfx/uisfx/soft/queued.mp3",
+      "sfx/uisfx/soft/reaction.mp3",
+      "sfx/uisfx/soft/receive.mp3",
+      "sfx/uisfx/soft/recording.mp3",
+      "sfx/uisfx/soft/redo.mp3",
+      "sfx/uisfx/soft/refund.mp3",
+      "sfx/uisfx/soft/release.mp3",
+      "sfx/uisfx/soft/remove-from-cart.mp3",
+      "sfx/uisfx/soft/reorder.mp3",
+      "sfx/uisfx/soft/retry.mp3",
+      "sfx/uisfx/soft/reward.mp3",
+      "sfx/uisfx/soft/scanning.mp3",
+      "sfx/uisfx/soft/seek.mp3",
+      "sfx/uisfx/soft/select.mp3",
+      "sfx/uisfx/soft/send.mp3",
+      "sfx/uisfx/soft/skip-next.mp3",
+      "sfx/uisfx/soft/skip-previous.mp3",
+      "sfx/uisfx/soft/sleep.mp3",
+      "sfx/uisfx/soft/snap.mp3",
+      "sfx/uisfx/soft/start.mp3",
+      "sfx/uisfx/soft/stop.mp3",
+      "sfx/uisfx/soft/streak.mp3",
+      "sfx/uisfx/soft/streaming.mp3",
+      "sfx/uisfx/soft/success.mp3",
+      "sfx/uisfx/soft/swipe.mp3",
+      "sfx/uisfx/soft/toggle-off.mp3",
+      "sfx/uisfx/soft/toggle-on.mp3",
+      "sfx/uisfx/soft/typing.mp3",
+      "sfx/uisfx/soft/uncheck.mp3",
+      "sfx/uisfx/soft/undo.mp3",
+      "sfx/uisfx/soft/unlock.mp3",
+      "sfx/uisfx/soft/volume-change.mp3",
+      "sfx/uisfx/soft/wake.mp3",
+      "sfx/uisfx/soft/warning.mp3",
+      "sfx/uisfx/studio/achievement.mp3",
+      "sfx/uisfx/studio/add-to-cart.mp3",
+      "sfx/uisfx/studio/back.mp3",
+      "sfx/uisfx/studio/badge.mp3",
+      "sfx/uisfx/studio/blocked.mp3",
+      "sfx/uisfx/studio/bonus.mp3",
+      "sfx/uisfx/studio/cancel.mp3",
+      "sfx/uisfx/studio/check.mp3",
+      "sfx/uisfx/studio/checkout.mp3",
+      "sfx/uisfx/studio/checkpoint.mp3",
+      "sfx/uisfx/studio/close.mp3",
+      "sfx/uisfx/studio/collapse.mp3",
+      "sfx/uisfx/studio/complete.mp3",
+      "sfx/uisfx/studio/connect.mp3",
+      "sfx/uisfx/studio/connecting.mp3",
+      "sfx/uisfx/studio/copy.mp3",
+      "sfx/uisfx/studio/coupon.mp3",
+      "sfx/uisfx/studio/delete.mp3",
+      "sfx/uisfx/studio/deselect.mp3",
+      "sfx/uisfx/studio/disconnect.mp3",
+      "sfx/uisfx/studio/double-click.mp3",
+      "sfx/uisfx/studio/drag-start.mp3",
+      "sfx/uisfx/studio/drop.mp3",
+      "sfx/uisfx/studio/error.mp3",
+      "sfx/uisfx/studio/expand.mp3",
+      "sfx/uisfx/studio/focus.mp3",
+      "sfx/uisfx/studio/forward.mp3",
+      "sfx/uisfx/studio/hover.mp3",
+      "sfx/uisfx/studio/info.mp3",
+      "sfx/uisfx/studio/invalid-drop.mp3",
+      "sfx/uisfx/studio/level-up.mp3",
+      "sfx/uisfx/studio/loading.mp3",
+      "sfx/uisfx/studio/lock.mp3",
+      "sfx/uisfx/studio/long-press.mp3",
+      "sfx/uisfx/studio/mention.mp3",
+      "sfx/uisfx/studio/notification.mp3",
+      "sfx/uisfx/studio/open.mp3",
+      "sfx/uisfx/studio/paste.mp3",
+      "sfx/uisfx/studio/pause.mp3",
+      "sfx/uisfx/studio/play.mp3",
+      "sfx/uisfx/studio/press.mp3",
+      "sfx/uisfx/studio/processing.mp3",
+      "sfx/uisfx/studio/progress-step.mp3",
+      "sfx/uisfx/studio/purchase.mp3",
+      "sfx/uisfx/studio/queued.mp3",
+      "sfx/uisfx/studio/reaction.mp3",
+      "sfx/uisfx/studio/receive.mp3",
+      "sfx/uisfx/studio/recording.mp3",
+      "sfx/uisfx/studio/redo.mp3",
+      "sfx/uisfx/studio/refund.mp3",
+      "sfx/uisfx/studio/release.mp3",
+      "sfx/uisfx/studio/remove-from-cart.mp3",
+      "sfx/uisfx/studio/reorder.mp3",
+      "sfx/uisfx/studio/retry.mp3",
+      "sfx/uisfx/studio/reward.mp3",
+      "sfx/uisfx/studio/scanning.mp3",
+      "sfx/uisfx/studio/seek.mp3",
+      "sfx/uisfx/studio/select.mp3",
+      "sfx/uisfx/studio/send.mp3",
+      "sfx/uisfx/studio/skip-next.mp3",
+      "sfx/uisfx/studio/skip-previous.mp3",
+      "sfx/uisfx/studio/sleep.mp3",
+      "sfx/uisfx/studio/snap.mp3",
+      "sfx/uisfx/studio/start.mp3",
+      "sfx/uisfx/studio/stop.mp3",
+      "sfx/uisfx/studio/streak.mp3",
+      "sfx/uisfx/studio/streaming.mp3",
+      "sfx/uisfx/studio/success.mp3",
+      "sfx/uisfx/studio/swipe.mp3",
+      "sfx/uisfx/studio/toggle-off.mp3",
+      "sfx/uisfx/studio/toggle-on.mp3",
+      "sfx/uisfx/studio/typing.mp3",
+      "sfx/uisfx/studio/uncheck.mp3",
+      "sfx/uisfx/studio/undo.mp3",
+      "sfx/uisfx/studio/unlock.mp3",
+      "sfx/uisfx/studio/volume-change.mp3",
+      "sfx/uisfx/studio/wake.mp3",
+      "sfx/uisfx/studio/warning.mp3"
+    ]
+  }
+}

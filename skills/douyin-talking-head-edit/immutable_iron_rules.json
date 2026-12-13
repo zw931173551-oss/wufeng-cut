@@ -1,0 +1,47 @@
+{
+  "_comment": "抖音口播剪辑不可变底层宪法表（只增不删原则）：后续任何版本升级只允许向本表追加底线，严禁删除或放宽已有红线！verify_hard_gates.py --self-test 会强制校验全部底层文档与混音逻辑是否遵守本表。",
+  "schema": 1,
+  "version": "4.2.0",
+  "audio_baseline": {
+    "voice_pct": 100,
+    "bgm_reduction_pct": 40,
+    "sfx_baseline_scale": 0.50,
+    "sfx_baseline_db": -6.0206,
+    "sfx_single_event_max_gain_db": -1.5,
+    "sfx_peak_below_voice_min_db": 3.0,
+    "sfx_peak_below_voice_max_db": 13.0,
+    "bgm_below_voice_min_db": 8.5,
+    "bgm_below_voice_max_db": 13.5,
+    "final_lufs_min": -20.0,
+    "final_lufs_max": -18.0,
+    "final_tp_max_dbtp": -1.0,
+    "tail_silence_sec": 0.40,
+    "semitone_pitch_step_enabled": true,
+    "default_resident_bgm": "crisp_studio_108bpm.m4a",
+    "shared_mixer_script": "scripts/mix_episode_audio.py"
+  },
+  "visual_and_safety_baseline": {
+    "canvas": [1080, 1440],
+    "fps": 30,
+    "cover_frames": [0, 6],
+    "full_width_symmetric_center_x": 540,
+    "banned_tokens": ["split-half", "CatColorizeReveal", "height: 1008"],
+    "douyin_safe_x_max": 870,
+    "douyin_safe_y_max": 1115,
+    "max_upper_freeze_sec": 1.35,
+    "edl_jump_cut_must_mask": true,
+    "require_true_remotion_chrome": true
+  },
+  "required_doc_tokens": [
+    "人声 100%",
+    "BGM -40%",
+    "SFX -50%",
+    "mix_episode_audio.py",
+    "immutable_iron_rules.json",
+    "split-half",
+    "CatColorizeReveal",
+    "美式前刺",
+    "x=540",
+    "0 / +2 / +4"
+  ]
+}

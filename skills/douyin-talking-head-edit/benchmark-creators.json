@@ -1,0 +1,94 @@
+{
+  "version": "3.3",
+  "selection_mode": "semantic_mix_across_5_creators",
+  "notes": "固定 5 位代表对标博主库（5/5 已全部激活：柱子哥TzFilm、FredTalk、一页枝鸥、阿杜Next、浙大猫学长）。每开一期新口播时，按逐句口播语义从 5 位零真人纯代码组件中灵活混搭最贴题的组件与皮肤，不锁死单期只绑一位博主（严禁引入列表外账号）。",
+  "creators": [
+    {
+      "id": "creator-1",
+      "name": "柱子哥TzFilm",
+      "status": "active",
+      "sample_url": "https://v.douyin.com/OFjII2JXjr8/",
+      "profile_url": "",
+      "tags": [
+        "AI工具",
+        "信息差",
+        "快节奏实操",
+        "动态转场"
+      ],
+      "strengths": "2-3秒高密度视觉节奏、信息差拆解与AI自动化实操画面"
+    },
+    {
+      "id": "creator-2",
+      "name": "FredTalk",
+      "status": "active",
+      "sample_url": "https://v.douyin.com/EpCf2IKPeXs/",
+      "profile_url": "",
+      "tags": [
+        "不出镜剪辑",
+        "动画生成",
+        "丝滑界面流",
+        "控件提起"
+      ],
+      "strengths": "不出镜高阶剪辑手法与流畅动画生成（新窗露边、多窗收拢、软件实操演示与丝滑转场）"
+    },
+    {
+      "id": "creator-3",
+      "name": "一页枝鸥",
+      "status": "active",
+      "sample_url": "https://v.douyin.com/GN48-dwfozY/",
+      "profile_url": "",
+      "tags": [
+        "真人口播",
+        "高级动效",
+        "光影质感",
+        "前后遮挡"
+      ],
+      "strengths": "人物口播与空间动效深度融合，人物与物件光影/景深遮挡质感极佳，节奏与收尾回扣完整"
+    },
+    {
+      "id": "creator-4",
+      "name": "阿杜Next",
+      "status": "active",
+      "sample_url": "https://v.douyin.com/WPmm31kJCEY/",
+      "profile_url": "https://motiongit.com/adunext",
+      "github_repos": [
+        "https://github.com/adunext/adu-motion-video",
+        "https://github.com/adunext/adudir-open"
+      ],
+      "tags": [
+        "代码级模板包",
+        "纸面透视",
+        "纵深舞台",
+        "节拍字效",
+        "响度质检"
+      ],
+      "strengths": "12套MIT开放代码风格包(797文件含MT-385712仅横屏酷炫科技+现代图文/纸面透视/深色3D/控制台/活力色彩) + 50套MotionGit开源结构化目录 + SFX匹配与响度质检脚本(Python 3.9+可独立运行4份，参考引擎2份)"
+    },
+    {
+      "id": "creator-5",
+      "name": "浙大猫学长",
+      "douyin_id": "zjucat7",
+      "status": "active",
+      "sample_url": "https://v.douyin.com/-xIstbyjO7A/",
+      "profile_url": "https://www.douyin.com/user/MS4wLjABAAAA_gr4GldpYARx-VmGCOQrqhgxR4RNkMctuViE-QegVCvByxWkIHDaESG9tKagAY_H",
+      "bilibili_url": "https://space.bilibili.com/198345535",
+      "github_org": "https://github.com/vibe-motion",
+      "github_repos": [
+        "https://github.com/vibe-motion/remotion-starter",
+        "https://github.com/vibe-motion/remotion-code-motion-explainer",
+        "https://github.com/vibe-motion/skills",
+        "https://github.com/sxhzju/op55-handdrawn-sketchbook",
+        "https://github.com/sxhzju/sfx"
+      ],
+      "tags": [
+        "VibeMotion工作流",
+        "实证原文荧光标注",
+        "3D屏摄透视推镜",
+        "中文译注压条",
+        "双卡对照",
+        "程序化手绘与聚光灯"
+      ],
+      "strengths": "全画幅1080×1440零废白叙事节奏 + 长文/X推文实证荧光笔标注与深褐红中文译注浮条 + 3D屏摄透视推镜 + 暗场聚光灯/纸面景深虚化 + Vibe Motion 17项技能与4套MIT纯代码工程脚手架"
+    }
+  ]
+}
