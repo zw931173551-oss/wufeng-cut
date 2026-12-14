@@ -2,6 +2,7 @@
 name: douyin-talking-head-edit
 description: >-
   通用自包含抖音真人口播、AI 工具实操讲解与知识干货智能导演及成片规范（v4.3 · 任意 AGY 开箱即剪版 · 21道零冲突硬门禁 + 每日对标自动巡检与动效自进化吸收闭环 + 柱子哥融景底座 + 内置52+款真Remotion组件与触感混音库）。
+  逐镜区分 A-roll 真人主讲、B-roll 真实补充画面与解释性动效，核对素材出处。
   在收到任何口播原视频需要初始化剪辑工程、规划分镜、制作封面、试剪样片、全片 Remotion 渲染、执行 21 道硬门禁验收或巡检拆解对标新视频动效留作己用时必须激活本 Skill。
 ---
 
@@ -18,7 +19,7 @@ description: >-
 
 ## 一、收到任何原视频后的第 0 步（一键初始化标准 Remotion 4.0 工程）
 
-无论用户在任意文件夹提供了一条口播原视频（`.mov` / `.mp4`），第一步直接运行内置脚手架自动搭好全部 Remotion 4.0 工程、挂载 52+ 款真 TSX 组件（含自进化 `absorbed-custom/`）、提取 16kHz/44.1kHz 音频并编译 30fps 真人抠像工具：
+已有工程先读现有时间线和分镜，只补缺失的主画面和素材字段，保留用户已有剪口与源文件。新视频（`.mov` / `.mp4`）使用新目录，运行内置脚手架自动搭好全部 Remotion 4.0 工程、挂载 52+ 款真 TSX 组件（含自进化 `absorbed-custom/`）、提取 16kHz/44.1kHz 音频并编译 30fps 真人抠像工具：
 
 ```bash
 SKILL_DIR="${SKILL_DIR:-$HOME/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit}"
@@ -31,10 +32,22 @@ python3 "$SKILL_DIR/scripts/init_episode.py"   --project-dir "<目标剪辑工�
 "<目标剪辑工程目录>/scripts/fill_matting_30fps"   "<目标剪辑工程目录>/raw/source.mov"   "<目标剪辑工程目录>/assets/matting"   "<所需源帧号清单.txt>"
 ```
 
+## 先听口播，再定主画面（Gate 1 / 15）
+
+保留用户定好的语速、停顿和口播顺序。按每句话此时最需要观众看到的内容分镜，先盘点用户提供的实拍、截图、旧片和可实录的操作，再选动效。逐镜按 [分镜字段与例子](references/editing-example.md) 记录原话、用途、主画面、切入、停稳和回到真人或下一镜的时点。
+
+- **A-roll 真人主讲**。打招呼、个人经历、判断、包袱和回应优先保留自然半身、眼神及停顿。人物身后的重点字作为辅助。观众需要看表情时及时回真人，别让人长期缩在角落。
+- **B-roll 真实补充画面**。引用观众留言或展示软件、实物、实验结果时，用对应的脱敏原图、实拍、录屏或旧片。保留口播原声，关键词落下时切入，动作前看清目标，动作后看清结果。高亮和指示可以叠加，不能挡住证据。缺素材先列出缺哪一句、哪张图或哪段动作，继续做可做的段落。一般叙述可以留真人，需展示证据的段落先补齐，不造评论、界面或成功结果。
+- **motion 解释性动效**。用于解释抽象关系、过程、对比或看不见的原理。按语义选用真实组件，讲清就收。3D 示意、模拟终端、文字重排均不能充当原始证据。真人或实录上加了动效，仍按主画面归类。
+
+剪口处的空间抽离可以让真人退出主画面，切到完整覆盖剪口的真实 B-roll，原声继续。若只叠一张小图、真人跳头依然可见，不能把这段标成 B-roll。Gate 7 的组件要求针对动效制作，真人身后的大字、录屏上的指示也可使用真实组件，不改变本镜的主画面类别。Gate 20 检查连续静帧，长截图按原话分步标出关键信息，保留阅读时间。
+
+不按秒数机械轮换，不给 B-roll 或动效凑比例。需要视觉推进时优先使用人物动作、真实操作和局部强调。原来的真人占比、组件、音效、封面和试剪审片要求继续执行。先交分镜，写 TSX 前执行 `python3 "$SKILL_DIR/scripts/verify_hard_gates.py" --manifest storyboard_manifest.json --shots-only`。交付仍跑全量检查并按手机尺寸核对实片。
+
 ## 二、21 道零冲突全局死命令硬门禁（每期样片与正片 100% 强制过检）
 
 ### A. 基础导演、空间构图与防偷懒门禁（Gate 1 – Gate 10）
-1. **【硬门禁 1 · 先审 7 列镜头契约与分镜清单再写代码】**：听完全片 `audio/voice_16k.wav` 后，写 TSX 前必须先输出 7 列逐镜明细表（「原话与词点 | 观众要看懂什么 | 上一镜留下什么 | 调用总库组件ID/真机实录出处 | 空间演变与怎么接下一镜 | 音效半音落点与停稳帧 | 手机 360px 验收」）并生成 `storyboard_manifest.json`，用户确认后再写代码。
+1. **【硬门禁 1 · 先审 7 列镜头契约与分镜清单再写代码】**：听完全片 `audio/voice_16k.wav` 后，写 TSX 前必须先输出 7 列逐镜明细表（「原话与词点 | 观众要看懂什么 | 上一镜留下什么 | 主画面类别与素材来源/组件ID | 空间演变与怎么接下一镜 | 音效半音落点与停稳帧 | 手机 360px 验收」）并生成 `storyboard_manifest.json`，用户确认后再写代码。
 2. **【硬门禁 2 · 硬性 `<= 3.5s` 防干晾】**：任何视觉推进间隔 `> 3.5s` 或单舞台 `> 3.8s` 内部无新推进拍点（`visual_beats`）直接报错拦截。
 3. **【硬门禁 3 · 抠像 30fps 原生 + EDL 真实源帧 1 帧不缺】**：严禁 15fps 抽帧；必须按 `edl.json` 反算真实源帧号提取 30fps 无硬白边柔和投影透明抠像（`fg_XXXX.png`），缺 1 帧直接报错。
 4. **【硬门禁 4 · 严禁焊死角落带框 PIP + 自动碰撞防挡字】**：带框浮层连续 `> 2` 场固定同坐标或 `pip_bbox` 与正文 `content_bboxes` 重叠面积 `> 0` 直接打回（柱子哥无框透明呼吸抠像 `borderless-cutout` 不受硬框配额束缚）。
@@ -55,10 +68,10 @@ python3 "$SKILL_DIR/scripts/init_episode.py"   --project-dir "<目标剪辑工�
 15. **【硬门禁 15 · 彻底去 PPT 化 + 真机脱敏实拍/跨镜原位演变优先】**：点名软件必出真实脱敏界面；借 FredTalk（新窗露边/多窗收拢/对比表变开关）与一页枝鸥（先露结果再拆过程）跨镜承接；全片自然 `1:1` 实景真人口播占比正片 `>= 28%`（样片 `>= 10%`）。
 16. **【硬门禁 16 · 动效结构细节红线】**：SVG 分支/节点连线强制 `pathLength={1}` 粘牢并点亮发光四芒星 `SparkleStar`；**永久废除丑陋黄闪电 `CatColorizeReveal`**。
 17. **【硬门禁 17 · 开场 `1.5s` 锚点 + 轻巧触感/高燃双档音效 + 每日对标巡检自进化】**：开场 `<= 45` 帧必有首波视觉锚点；默认 `energy: "tactile"` 采用内置 `sfx/custom/` 轻巧触感音（不强塞轰炸重低音），显式指定 `energy: "high"` 时启用 `riser + impact + whoosh_glitch` 三层高燃校验；配套内置 `daily_douyin_benchmark_sync.py` 每天定时巡检抖音对标最新视频，好动效经 `absorb_benchmark_effect.py` 提炼为 100% 零真人纯代码 TSX 留作己用并即刻焚毁临时原片。
-18. **【硬门禁 18 · 废除盲盒随机摇号，回归 4 步语义调库】**：按口播语义直接从 `remotion/src/lib/` 调用 **柱子哥 `tzfilm-pure`**、**浙大猫学长 `zjucat-pure`**（`CatFisheyeFocusZoom`、`CatEditorialProofCut`、`CatSpotlightHeadline`）、**3D 白模 `whitemodels`**（`WmFiveCardCascade`、`WmThreeMagneticCollect`）、**一页枝鸥 `yiyizhiou-overlay`** 与 **自进化吸收库 `absorbed-custom`**（`ddde-styles` 留作按需可选）。
+18. **【硬门禁 18 · 废除盲盒随机摇号，回归 4 步语义调库】**：先定主画面，用于强调或解释时再按口播语义从 `remotion/src/lib/` 调用 **柱子哥 `tzfilm-pure`**、**浙大猫学长 `zjucat-pure`**（`CatFisheyeFocusZoom`、`CatEditorialProofCut`、`CatSpotlightHeadline`）、**3D 白模 `whitemodels`**（`WmFiveCardCascade`、`WmThreeMagneticCollect`）、**一页枝鸥 `yiyizhiou-overlay`** 与 **自进化吸收库 `absorbed-custom`**（`ddde-styles` 留作按需可选）。
 19. **【硬门禁 19 · 52+ 款白名单防造假 + TSX 双向真值核验 + 经典驻场曲豁免】**：Manifest 声明的组件必须 100% 在 `remotion_ready_index.json` 白名单并在 TSX 中真实渲染；非录屏组件严禁相邻连续复读；多段真机录屏相邻轮换 `capture_style`；自备的 `The-King-Paperman.m4a` 和内置的 `crisp_studio_108bpm.m4a` 允许跨期常驻。
 20. **【硬门禁 20 · 纯正 Remotion 4.0 + 本机浏览器 GPU 渲染锁 + 连续帧防死卡硬检】**：**严禁用任何 2D 静态画框脚本替跑渲染**；`verify_hard_gates.py --video <成片.mp4>` 逐帧扫描上半主视觉区，连续静止 `> 1.35s`（40 帧）直接判卡顿失败。
-21. **【硬门禁 21 · EDL 气口跳剪点 100% 视觉消切硬检】**：`verify_hard_gates.py --edl edl.json` 自动扫描全片所有语音精剪切口帧，每一处切口必须由空间抽离或 3D 推镜覆盖掩蔽，0 裸切跳头。
+21. **【硬门禁 21 · EDL 气口跳剪点 100% 视觉消切硬检】**：`verify_hard_gates.py --manifest storyboard_manifest.json --edl edl.json` 自动扫描全片所有语音精剪切口帧，每处剪口用空间抽离到真实 B-roll 或确实遮住跳头的转场覆盖，0 裸切跳头。
 
 ## 三、全流程闭环标准命令（任意 AGY 机器零修改直接运行）
 
@@ -82,7 +95,7 @@ ffmpeg -hide_banner -y -i output/EpisodeMain_video_only.mp4 -i audio/mix_final.w
 python3 "$SKILL_DIR/scripts/verify_hard_gates.py" \
   --manifest storyboard_manifest.json \
   --tsx remotion/src/scenes/EpisodeMain.tsx \
-  --edl edl.json \
+  --edl edl.json --check-docs \
   --matting-dir assets/matting \
   --video output/final.mp4 \
   --audio-metrics audio/audio_metrics.json \

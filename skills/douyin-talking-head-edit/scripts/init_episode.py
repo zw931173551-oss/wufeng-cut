@@ -83,6 +83,10 @@ def scaffold_episode(
             if not dst.exists():
                 shutil.copy2(item, dst)
 
+    # 本地实拍原件与可上屏的脱敏副本分开，避免打包未经处理的原图。
+    (project_dir / "raw" / "broll").mkdir(exist_ok=True)
+    (rem_dir / "public" / "broll").mkdir(parents=True, exist_ok=True)
+
     # 2. 部署全部 52+ 款纯代码真 TSX 组件（含 absorbed-custom 自进化目录）至 remotion/src/lib/
     lib_dst = rem_dir / "src" / "lib"
     lib_dst.mkdir(parents=True, exist_ok=True)
@@ -197,6 +201,9 @@ def scaffold_episode(
         "skill_dir": str(SKILL_DIR),
         "motion_lib": str(motion_lib),
         "copied_families": copied_families,
+        "storyboard": {"roles": ["A-roll", "B-roll", "motion"],
+                       "originals": "raw/broll", "screen_ready": "remotion/public/broll",
+                       "guide": str(SKILL_DIR / "references" / "editing-example.md")},
         "deps_mode": deps_mode,
         "default_bgm": str(default_bgm_path),
         "media": media_info,

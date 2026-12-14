@@ -11,7 +11,7 @@
 
 ## 二、4 步语义调库协议（对照 `wufeng-motion-library/taxonomy.json`）
 1. **拆口播逐句语义动词**：将逐字稿按「对比反转 / 因果分支 / 步骤递进 / 数据量化 / 代码实证 / 总结收拢」贴语义标签，标出原声精确起止时间。
-2. **优先调用总库可传参 TSX**：先查 `~/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit/assets/motion-library/catalog.json`：
+2. **先选主画面，再调库**。按 [七列分镜](editing-example.md) 逐镜决定真人表达、真实补充画面或解释性动效。聊天保表情，实证找原图或录屏，抽象关系再用动效。需要辅助强调或解释时查 `~/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit/assets/motion-library/catalog.json`：
    - 柱子哥 `Tz*`（7 套 3:4 矢量缩放 TSX：空间大字、分支、对比、斜角展示、数据柱与可选封面排版 `FlexibleCoverLayouts`）；
    - 自研白模 `Wm*`（10 套 3:4 矢量缩放 TSX，传 `showWatermark={false}`）；
    - 一页枝鸥 `yiyizhiou-overlay/`（25 套真实 TSX 叠层条、进度板、FocusCard 等）；

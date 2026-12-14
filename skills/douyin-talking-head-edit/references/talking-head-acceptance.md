@@ -1,6 +1,6 @@
 # 交付前 9 关硬验收门禁（v3.3）
 
-> 每次出样片或成片前，按以下 9 关逐条过检；`verify_animation_events.py`、`verify_burned_captions.py` 与 `finishing_loudness.py` 必须实跑返回 0 错误且拿到独立红队亲耳实听 `GO` 后才可交片。
+> 每次出样片或成片前，按以下 9 关逐条过检；`verify_animation_events.py`、`verify_burned_captions.py` 和第 7 项的响度检查必须实跑通过且拿到独立红队亲耳实听 `GO` 后才可交片。
 
 1. **防退化 & 全画幅对称比例 & 人物讲话保护核验**
    - 无「角落固定框 + 静态图卡轮播 + 倾斜印章」PPT 退化结构；
@@ -17,6 +17,7 @@
    - 全片 `1×` 播放无超 `3s` 静态死帧、无闪白跳帧或口型跳剪硬伤。
 
 4. **实物界面 & 语义零伪造核验**
+   - 对照 `shots` 逐镜看实片。A-roll 的原声、停顿和表情保留，B-roll 从实物或原图核对来源、指向和结果，motion 只解释。看清后顺着下一句回到本人或下一镜。记录具体不符的秒数和要补的素材，文件存在不能代替实看。
    - 严禁错用无关界面或杜撰未口播数字；保留有效实物道具梗；
    - 动效总库组件及成片预览中 **0 外人博主出镜头像/真人片段残留**。
 
@@ -29,7 +30,7 @@
 
 7. **三轨混音与硬件解码规范核验**
    - 默认配乐 `~/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit/assets/motion-library/bgm/crisp_studio_108bpm.m4a`；
-   - 出厂基准 **人声 `100%` / BGM `-40%` / SFX `-50%`**；运行 `~/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit/assets/motion-library/components/adunext-open/adudir-open/finishing_loudness.py`（或 FFmpeg `loudnorm`/`ebur128`）核验响度 `-18 ~ -20 LUFS`、True Peak `<= -1.0 dBTP`、音画等长误差 `< 0.08s`；
+   - 出厂基准 **人声 `100%` / BGM `-40%` / SFX `-50%`**；运行 FFmpeg `loudnorm` 或 `ebur128`核验响度 `-18 ~ -20 LUFS`、True Peak `<= -1.0 dBTP`、音画等长误差 `< 0.08s`；
    - 强制 Apple Silicon **`h264_videotoolbox`（或 `hevc_videotoolbox`）+ `aac`** 输出。
 
 8. **「0 空响」单数据源帧对齐核验**

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-抖音口播剪辑全局硬门禁自动校验器（v4.2 · 21 道零冲突死命令 + 柱子哥融景/跨库双模兼容 + 真动态防死帧 + EDL剪口消切版）
+抖音口播剪辑全局硬门禁自动校验器（v4.3 · 21 道零冲突死命令 + 柱子哥融景/跨库双模兼容 + 真动态防死帧 + EDL剪口消切版）
 只要剪视频，渲染前与成片后必须跑通本脚本；任一红线违规直接非零退出拦截。
 
 内置 21 道零冲突拦截清单：
@@ -53,25 +53,29 @@ def _resolve_default_ready_index() -> Path:
         return bundled
     return Path.home() / "Documents" / "GitHub" / "wufeng-motion-library" / "remotion_ready_index.json"
 
-def _resolve_edit_root() -> Optional[Path]:
+def _resolve_edit_root(start: Optional[Path] = None) -> Optional[Path]:
     env_r = os.environ.get("WUFENG_EDIT_ROOT")
     if env_r and Path(env_r).is_dir():
         return Path(env_r)
-    cwd = Path.cwd().resolve()
-    for p in [cwd, *cwd.parents]:
+    # A separate project must never inherit rules or episode history from an unrelated desktop.
+    cwd = (start or Path.cwd()).resolve()
+    for p in (cwd, *cwd.parents):
+        if p == Path.home() / "Desktop" / "剪辑工程":
+            return p
         if (p / "AGENTS.md").is_file() and (p / "00-交接记忆").is_dir():
             return p
-    default_ws = Path.home() / "Desktop" / "剪辑工程"
-    return default_ws if default_ws.is_dir() else None
+    return None
 
-_EDIT_ROOT = _resolve_edit_root()
+
+def _history_for(start: Path) -> Path:
+    root = _resolve_edit_root(start)
+    return (root / "00-交接记忆" if root else start) / "EPISODE_USAGE_HISTORY.json"
+
+
 DEFAULT_READY_INDEX = _resolve_default_ready_index()
-DEFAULT_HISTORY = (_EDIT_ROOT / "00-交接记忆" / "EPISODE_USAGE_HISTORY.json") if _EDIT_ROOT else (Path.cwd() / "EPISODE_USAGE_HISTORY.json")
 IRON_RULES_PATH = SCRIPT_DIR.parent / "immutable_iron_rules.json"
 PLUGIN_AGENTS_PATH = SCRIPT_DIR.parent.parent.parent / "rules" / "AGENTS.md"
-WORKSPACE_AGENTS_PATH = (_EDIT_ROOT / "AGENTS.md") if _EDIT_ROOT else None
 SKILL_MD_PATH = SCRIPT_DIR.parent / "SKILL.md"
-EDIT_MEMORY_PATH = (_EDIT_ROOT / "00-交接记忆" / "EDIT_MEMORY_LATEST.md") if _EDIT_ROOT else None
 
 ADVANCED_STYLE_COMPONENTS = {
     "DddeGoogleOrbStage",
@@ -215,7 +219,7 @@ def check_audio_tracks(
     return errs, measured
 
 
-def check_immutable_docs() -> List[str]:
+def check_immutable_docs(start: Optional[Path] = None) -> List[str]:
     """不可变底层文本回归锁：在任意 AGY 机器上强制校验 Skill 自身与插件 AGENTS.md；若存在工作区镜像则同步核验一致性。"""
     errs: List[str] = []
     if not IRON_RULES_PATH.is_file():
@@ -225,10 +229,14 @@ def check_immutable_docs() -> List[str]:
     targets: List[Tuple[str, Path]] = [("SKILL.md", SKILL_MD_PATH)]
     if PLUGIN_AGENTS_PATH.is_file():
         targets.append(("plugin_AGENTS.md", PLUGIN_AGENTS_PATH))
-    if WORKSPACE_AGENTS_PATH and WORKSPACE_AGENTS_PATH.is_file():
-        targets.append(("workspace_AGENTS.md", WORKSPACE_AGENTS_PATH))
-    if EDIT_MEMORY_PATH and EDIT_MEMORY_PATH.is_file():
-        targets.append(("EDIT_MEMORY_LATEST.md", EDIT_MEMORY_PATH))
+    root = _resolve_edit_root(start)
+    if root:
+        mirror = root / "AGENTS.md"
+        memory = root / "00-交接记忆" / "EDIT_MEMORY_LATEST.md"
+        if mirror.is_file():
+            targets.append(("workspace_AGENTS.md", mirror))
+        if memory.is_file():
+            targets.append(("EDIT_MEMORY_LATEST.md", memory))
 
     contents: Dict[str, str] = {}
     for label, p in targets:
@@ -351,10 +359,20 @@ def check_edl_jump_cuts_masked(edl: Dict[str, Any], doc: Dict[str, Any]) -> List
 
     for cf in cut_frames:
         covered_by_stage = any((int(st["f0"]) - 3) <= cf <= (int(st["f1"]) + 3) for st in stages)
+        # Check both sides of a cut, including boundaries between two presenter shots.
+        roles = {sh.get("role") for sh in (doc["shots"] if isinstance(doc.get("shots"), list) else [])
+                 if isinstance(sh, dict) and isinstance(sh.get("role"), str)
+                 and type(sh.get("f0")) is int and type(sh.get("f1")) is int
+                 and sh["f0"] <= cf and sh["f1"] >= cf}
+        if roles == {"A-roll"}:
+            covered_by_stage = False
+        elif "B-roll" in roles:
+            # A full primary cutaway can be plain footage without a motion component.
+            covered_by_stage = True
         covered_by_mask = any(abs(mc - cf) <= 4 for mc in masked_cuts)
         if not (covered_by_stage or covered_by_mask):
             errs.append(
-                f"[GATE-21 EDL剪口裸切跳头拦截] 输出帧 F{cf} 存在语音气口剪接，但未被两拍空间抽离舞台或 B-roll 推镜覆盖掩蔽！"
+                f"[GATE-21 EDL剪口裸切跳头拦截] 输出帧 F{cf} 存在语音气口剪接，请用真实 B-roll 或确实遮住跳头的转场覆盖，真人背后的大字不能遮切口。"
             )
     return errs
 
@@ -449,20 +467,167 @@ def check_video_motion(video_path: Path, max_freeze_sec: float = 1.35, fps_hint:
     }
 
 
+# Shot roles describe the primary picture. An overlay or capture shell is not a source.
+def _probe_picture(path: Path) -> str:
+    """Probe a local image/video once. Authenticity and relevance still need visual review."""
+    if not path.is_file() or path.stat().st_size == 0:
+        return "文件缺失或为空"
+    try:
+        raw = subprocess.check_output([
+            "ffprobe", "-v", "error", "-protocol_whitelist", "file",
+            "-select_streams", "v:0", "-show_entries", "stream=width,height,codec_name:format=format_name",
+            "-of", "json", str(path),
+        ], stderr=subprocess.DEVNULL, timeout=10)
+        media = json.loads(raw)
+        stream = (media.get("streams") or [{}])[0]
+        fmt = media.get("format", {}).get("format_name", "").split(",")[0]
+        if stream.get("width", 0) < 1 or stream.get("height", 0) < 1:
+            # Some compact Mac FFmpeg builds detect PNG but lack a PNG decoder.
+            if fmt == "png_pipe" and platform.system() == "Darwin":
+                info = subprocess.check_output(
+                    ["/usr/bin/sips", "-g", "pixelWidth", "-g", "pixelHeight", str(path)],
+                    stderr=subprocess.DEVNULL, timeout=10, text=True)
+                if len(re.findall(r"(?m)^\s*pixel(?:Width|Height):\s*[1-9]\d*\s*$", info)) == 2:
+                    return "image"
+            return "没有可读画面"
+        return "image" if fmt.endswith("_pipe") or fmt in ("image2", "image2pipe", "gif") else "video"
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return "ffprobe 未能读出画面"
+
+
+def check_shot_plan(doc: Dict[str, Any], root: Path, ready_index_path: Optional[Path] = DEFAULT_READY_INDEX) -> Tuple[List[str], Dict[str, Any]]:
+    """Gate 1/15. Frames are output frames, [f0, f1), excluding the cover and declared tail."""
+    errors: List[str] = []
+    if doc.get("fps", 30) != 30:
+        errors.append("[GATE-1] 分镜须按成片 30fps 标帧，源视频可用原帧率")
+    shots = doc.get("shots")
+    if not isinstance(shots, list) or not shots:
+        return ["[GATE-1] 缺少 shots。按 references/editing-example.md 标出每镜主画面和意图。"], {}
+    cover, end, tail = doc.get("cover_frames", 6), doc.get("total_frames"), doc.get("tail_frames", 0)
+    if (any(type(v) is not int for v in (cover, end, tail))
+            or cover not in (0, 6) or tail < 0 or tail > 12 or end <= cover + tail):
+        return ["[GATE-1] 请核对 total_frames、cover_frames（0 或 6）及 tail_frames（0–12）。"], {}
+    cursor = cover
+    frames = {"A-roll": 0, "B-roll": 0, "motion": 0}
+    sources: Dict[Path, str] = {}
+    b_ranges = []
+    for idx, row in enumerate(shots, 1):
+        label = f"第{idx}镜"
+        if not isinstance(row, dict):
+            errors.append(f"[GATE-1] {label} 应为对象")
+            continue
+        a, b = row.get("f0"), row.get("f1")
+        if type(a) is not int or type(b) is not int or not cover <= a < b <= end - tail:
+            errors.append(f"[GATE-1] {label} 帧范围无效，须在正文内且 f0 < f1")
+            continue
+        label += f" F{a}..{b-1}"
+        if a != cursor:
+            errors.append(f"[GATE-1] {label} 与上镜之间有空隙或重叠，应从 F{cursor} 开始")
+        cursor = b
+        role, intent = row.get("role"), row.get("intent")
+        if not isinstance(role, str) or role not in frames or intent not in ("talk", "evidence", "explain"):
+            errors.append(f"[GATE-1] {label} 请填写 role (A-roll/B-roll/motion) 和 intent (talk/evidence/explain)")
+            continue
+        frames[role] += b - a
+        for key in ("say", "goal"):
+            if not isinstance(row.get(key), str) or not row[key].strip():
+                errors.append(f"[GATE-1] {label} 缺少 {key}，标明原话或动作和观众要看到的内容")
+        if intent == "talk" and role != "A-roll":
+            errors.append(f"[GATE-15] {label} 需要看真人表达，请保留 A-roll")
+        if intent == "evidence" and role != "B-roll":
+            errors.append(f"[GATE-15] {label} 要展示事实依据，须使用真实 B-roll，不能用动效或口述代替")
+        refs = row.get("sources")
+        if role != "B-roll":
+            if refs or row.get("is_real_capture"):
+                errors.append(f"[GATE-15] {label} 真实补充画面请单独标为 B-roll")
+            continue
+        b_ranges.append((a, b))
+        if not isinstance(refs, list) or not refs:
+            errors.append(f"[GATE-15] {label} B-roll 缺少 sources，列出需补的实拍、录屏或截图")
+            continue
+        for j, src in enumerate(refs, 1):
+            name = src.get("path") if isinstance(src, dict) else None
+            tag = f"[GATE-15] {label} 素材{j}"
+            if not isinstance(name, str) or not name.strip() or "://" in name or "\x00" in name or Path(name).is_absolute():
+                errors.append(f"{tag} 缺少相对分镜文件的本地媒体路径")
+                continue
+            path = Path(name)
+            kind = src.get("kind")
+            if kind in ("screenshot", "photo"):
+                expected = "image"
+                suffixes = (".png", ".jpg", ".jpeg", ".webp")
+            elif kind in ("recording", "footage"):
+                expected = "video"
+                suffixes = (".mov", ".mp4", ".m4v", ".webm", ".mkv")
+            else:
+                errors.append(f"{tag} kind 须为 screenshot/photo/recording/footage，组件不能当作实拍")
+                continue
+            if path.suffix.lower() not in suffixes:
+                errors.append(f"{tag} 请提供对应的图片或视频，不能只写组件名或网页")
+                continue
+            try:
+                path = (root / path).resolve()
+                path.relative_to(root)
+                if path not in sources:
+                    sources[path] = _probe_picture(path)
+            except (ValueError, OSError, RuntimeError):
+                errors.append(f"{tag} 请使用工程内可读的脱敏文件")
+                continue
+            if sources[path] != expected:
+                detail = sources[path] if sources[path] not in ("image", "video") else "实际类型与声明不符"
+                errors.append(f"{tag} {path.name} {detail}")
+    if cursor != end - tail:
+        errors.append(f"[GATE-1] 末镜 f1 应为 {end-tail}，请覆盖正文到最后一句")
+    stages = doc.get("stages", [])
+    if not isinstance(stages, list):
+        return errors + ["[GATE-1] stages 应为列表"], {}
+    # Gate 19 also treats registered capture components as real screen footage.
+    capture_names = set(DEFAULT_CAPTURE_SHELLS)
+    if stages:
+        for rc in load_ready_index(ready_index_path).get("ready_components") or []:
+            if rc.get("is_capture_shell") or rc.get("name") in DEFAULT_CAPTURE_SHELLS:
+                capture_names.add(rc["name"])
+                capture_names.update(rc.get("aliases") or [])
+    for number, st in enumerate(stages, 1):
+        if (not isinstance(st, dict) or any(type(st.get(k)) is not int for k in ("f0", "f1"))
+                or not 0 <= st["f0"] < st["f1"] <= end):
+            errors.append(f"[GATE-1] 第{number}个舞台缺少有效帧范围")
+            continue
+        if st.get("is_real_capture") or str(st.get("component", "")) in capture_names:
+            covered = st["f0"]
+            for a, b in b_ranges:
+                if a <= covered < b:
+                    covered = b
+            if covered < st["f1"]:
+                errors.append(f"[GATE-15] {st.get('id', number)} 在 F{covered} 缺少 B-roll，声明使用真实画面的整段都需要素材")
+    return errors, {"frames": frames, "media_checked": len(sources), "shots": len(shots)}
+
+
 def check_manifest(
     manifest_path: Path,
     edl_path: Optional[Path],
     matting_dir: Optional[Path],
     ready_index_path: Optional[Path] = DEFAULT_READY_INDEX,
-    history_path: Optional[Path] = DEFAULT_HISTORY,
+    history_path: Optional[Path] = None,
     tsx_path: Optional[Path] = None,
 ) -> Tuple[List[str], List[str], Dict[str, Any]]:
     errors: List[str] = []
     warnings: List[str] = []
     doc = json.loads(manifest_path.read_text(encoding="utf-8"))
-    fps = float(doc.get("fps", 30))
-    total_frames = int(doc.get("total_frames", 0))
+    if not isinstance(doc, dict):
+        return ["[GATE-1] 分镜应为 JSON 对象"], warnings, {}
+    shot_errors, shot_stats = check_shot_plan(doc, manifest_path.resolve().parent, ready_index_path)
+    errors.extend(shot_errors)
     stages = doc.get("stages", [])
+    if (doc.get("fps", 30) != 30 or type(doc.get("total_frames")) is not int
+            or not isinstance(stages, list)
+            or any(not isinstance(st, dict) or any(type(st.get(k)) is not int for k in ("f0", "f1"))
+                   for st in stages)):
+        return errors or ["[GATE-1] 请核对帧率、总帧数及舞台范围"], warnings, {"shot_plan": shot_stats}
+    if any(not st.get("id") for st in stages):
+        return errors + ["[GATE-1] 完整清单中每个舞台需有 id"], warnings, {"shot_plan": shot_stats}
+    fps = float(doc.get("fps", 30))
+    total_frames = doc["total_frames"]
     chapters = {c["id"]: c for c in doc.get("chapters", [])}
     sfx_events = doc.get("sfx_events", [])
     episode = str(doc.get("episode", ""))
@@ -472,7 +637,7 @@ def check_manifest(
     caption_style = str(doc.get("caption_style", "clean_white")).lower()
 
     ready_idx = load_ready_index(ready_index_path)
-    last_ep = load_last_episode(history_path, episode)
+    last_ep = load_last_episode(history_path or _history_for(manifest_path.resolve().parent), episode)
 
     ready_by_name: Dict[str, Dict[str, Any]] = {}
     alias_to_canonical: Dict[str, str] = {}
@@ -592,9 +757,13 @@ def check_manifest(
             errors.append(f"[GATE-14 混搭模式人物形态不足] 仅用 {len(modes)} 种形态 {sorted(modes)}，hybrid 模式要求 >= 3 种")
 
     # 6. GATE-15 & GATE-7：自然实景口播呼吸占比 + 真代码组件多样性（按融景/混搭模式自适应）
-    if enforce_structural and stages:
+    if enforce_structural and (stages or shot_stats):
         stage_frames = sum(int(s["f1"]) - int(s["f0"]) for s in stages if not s.get("is_real_room_sandwich"))
         fs_pct = (1.0 - stage_frames / float(total_frames)) * 100.0
+        if not shot_errors and shot_stats:
+            # A-roll is the upper bound, not every frame without a component is the presenter.
+            counts = shot_stats["frames"]
+            fs_pct = min(fs_pct, 100.0 * counts["A-roll"] / sum(counts.values()))
         min_fs_pct = 28.0 if is_full_episode else 10.0
         if fs_pct < min_fs_pct:
             errors.append(f"[GATE-15 去PPT化失败] 自然实景真人口播占比仅 {fs_pct:.1f}% (<{min_fs_pct:.0f}%)")
@@ -622,7 +791,9 @@ def check_manifest(
             errors.append(f"[GATE-16 禁用组件拦截] 场景 {st['id']} 使用了已永久封禁的 {comp}")
 
     # 7. GATE-3 & GATE-21：抠像 EDL 真实源帧完整性（1 帧不缺）+ EDL 剪口 100% 消切掩蔽
-    if edl_path and edl_path.exists():
+    if edl_path and not edl_path.is_file():
+        errors.append("[GATE-21] 未找到指定的 EDL 文件，无法核对剪口")
+    elif edl_path:
         edl = json.loads(edl_path.read_text(encoding="utf-8"))
         errors.extend(check_edl_jump_cuts_masked(edl, doc))
         if matting_dir:
@@ -773,6 +944,7 @@ def check_manifest(
                 )
 
     stats = {
+        "shot_plan": shot_stats,
         "stage_count": len(stages),
         "family_count": len(families),
         "component_count": len(components),
@@ -903,7 +1075,7 @@ def run_self_test() -> int:
         missing_tags = [t for t in expected_tags if not any(t in e for e in errs_bad)]
         assert not missing_tags, f"红测漏拦门禁: {missing_tags}; actual={errs_bad}"
 
-        # 2. 绿测：v4.2 柱子哥融景 + 猫学长/白模真组件 + The-King 常驻曲 + 纯白字幕 + F591 剪口完美掩蔽 -> 0 报错！
+        # 2. 绿测：v4.3 柱子哥融景 + 猫学长/白模真组件 + crisp_studio 常驻曲 + 纯白字幕 + F591 剪口完美掩蔽 -> 0 报错！
         good_tz_tsx = tmp / "GoodTz25.tsx"
         good_tz_tsx.write_text(
             """
@@ -988,6 +1160,30 @@ def run_self_test() -> int:
                 {"frame": 556, "sfx": "custom/wood_marimba_tap.wav", "sfx_group": "marimba_tap", "semitone": 4, "gain_db": -5.5},
             ],
         }
+        # 仅作本地解码测试的色块，不能作为真实案例素材。
+        from base64 import b64decode
+        (tmp / "probe.png").write_bytes(b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="))
+        good_tz_manifest["shots"] = [
+            {"f0": 6, "f1": 268, "role": "A-roll", "intent": "talk", "say": "开场", "goal": "看表情"},
+            {"f0": 268, "f1": 406, "role": "motion", "intent": "explain", "say": "分三组", "goal": "看关系"},
+            {"f0": 406, "f1": 495, "role": "A-roll", "intent": "talk", "say": "转场", "goal": "听观点"},
+            {"f0": 495, "f1": 680, "role": "B-roll", "intent": "evidence", "say": "界面", "goal": "看操作",
+             "sources": [{"kind": "screenshot", "path": "probe.png"}]},
+            {"f0": 680, "f1": 749, "role": "A-roll", "intent": "talk", "say": "结尾", "goal": "回真人"},
+        ]
+        shown = good_tz_manifest["shots"][3]
+        for wrong in ({"role": "motion", "sources": []}, {"sources": []},
+                      {"sources": [{"kind": "screenshot", "path": "missing.png"}]}):
+            invalid = dict(good_tz_manifest, shots=list(good_tz_manifest["shots"]))
+            invalid["shots"][3] = {**shown, **wrong}
+            blocked, _ = check_shot_plan(invalid, tmp)
+            assert any("GATE-15" in message for message in blocked), "缺证据的画面未被拦截"
+        for override, code in (({"fps": 60}, "GATE-1"), ({"stages": [None]}, "GATE-1"),
+                               ({"stages": [{"f0": 30, "f1": 60, "component": "CatFisheyeFocusZoom"}]}, "GATE-15"),
+                               ({"stages": [{"f0": 400, "f1": 496, "is_real_capture": True}]}, "GATE-15")):
+            blocked, _ = check_shot_plan({**good_tz_manifest, **override}, tmp)
+            assert any(code in msg for msg in blocked), "分镜帧率或实录覆盖错误未被拦截"
         mp_good = tmp / "good_tz_manifest.json"
         mp_good.write_text(json.dumps(good_tz_manifest), encoding="utf-8")
         errs_good, _, _ = check_manifest(mp_good, edl_p, None, DEFAULT_READY_INDEX, hist_p, good_tz_tsx)
@@ -1053,7 +1249,7 @@ def run_self_test() -> int:
         assert not doc_errs, f"不可变底层文本回归锁失败: {doc_errs}"
 
         print(
-            f"SELF_TEST_OK (v4.2 · 21道零冲突门禁): 红测 {len(errs_bad)} 条 + 柱子哥融景绿测 + 0/+2/+4半音共享混音实测 + 不可变文档锁 + inspect_stills 全部 PASS "
+            f"SELF_TEST_OK (v4.3 · 21道门禁 · A-roll/B-roll/motion): 红测 {len(errs_bad)} 条 + 柱子哥融景绿测 + 0/+2/+4半音共享混音实测 + 不可变文档锁 + inspect_stills 全部 PASS "
             f"(bgm_gap={meas['bgm_below_voice_db']}dB, sfx_gap={meas['sfx_peak_below_voice_db']}dB)。"
         )
     return 0
@@ -1071,11 +1267,30 @@ def main() -> int:
     ap.add_argument("--audio-tracks", nargs=4, metavar=("VOICE", "BGM", "SFX", "MIX"), type=Path, help="4 条实际音频轨路径，现场用 ffmpeg 实测分贝防造假")
     ap.add_argument("--check-docs", action="store_true", help="检查不可变底层文档宪法回归锁")
     ap.add_argument("--ready-index", type=Path, default=DEFAULT_READY_INDEX, help="remotion_ready_index.json 路径")
-    ap.add_argument("--history", type=Path, default=DEFAULT_HISTORY, help="跨期总账本 EPISODE_USAGE_HISTORY.json 路径")
+    ap.add_argument("--history", type=Path, default=None, help="跨期总账本 EPISODE_USAGE_HISTORY.json 路径")
     ap.add_argument("--check-center", action="store_true", help="对居中舞台开启严格 x=540 水平居中偏移拦截")
     ap.add_argument("--self-test", action="store_true", help="运行内置红绿单测验证 21 道硬门禁拦截能力")
+    ap.add_argument("--shots-only", action="store_true", help="只做分镜阶段 Gate 1/15 素材预检，交片仍须运行全部检查")
     args = ap.parse_args()
 
+    if args.shots_only:
+        if not args.manifest or any((args.self_test, args.video, args.tsx, args.edl, args.matting_dir,
+                                     args.stills_dir, args.audio_tracks, args.audio_metrics,
+                                     args.check_docs, args.check_center)):
+            ap.error("--shots-only 仅与 --manifest 配合使用，不能代替交片检查")
+        try:
+            doc = json.loads(args.manifest.read_text(encoding="utf-8"))
+            if not isinstance(doc, dict):
+                raise ValueError("分镜应为 JSON 对象")
+            errors, shot_stats = check_shot_plan(doc, args.manifest.resolve().parent, args.ready_index)
+        except (OSError, ValueError) as exc:
+            errors, shot_stats = [f"[GATE-1] 分镜无法读取 {exc}"], {}
+        print(json.dumps({"scope": "shots-only", "ok": not errors, "errors": errors,
+                          "stats": shot_stats}, ensure_ascii=False, indent=2))
+        return 1 if errors else 0
+
+    if args.edl and not args.manifest:
+        ap.error("--edl 需要同时提供 --manifest 核对主画面和剪口")
     if args.self_test:
         return run_self_test()
 
@@ -1125,7 +1340,7 @@ def main() -> int:
         all_errors.extend(e)
         stats["audio_tracks_measured"] = meas
     if args.check_docs:
-        all_errors.extend(check_immutable_docs())
+        all_errors.extend(check_immutable_docs(args.manifest.resolve().parent if args.manifest else None))
 
     out = {"ok": len(all_errors) == 0, "errors": all_errors, "warnings": all_warnings, "stats": stats}
     print(json.dumps(out, ensure_ascii=False, indent=2))

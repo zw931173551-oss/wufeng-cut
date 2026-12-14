@@ -33,6 +33,21 @@ python3 "$SKILL/scripts/init_episode.py" --project-dir "$HOME/Movies/口播第�
 
 新工程里的 `edl.json` 记录时间线，`audio/voice.wav` 是人声轨，`remotion/src/scenes/EpisodeMain.tsx` 提供示例场景。让 AGY 对照真实口播和分镜修改示例场景和时长后，再试剪、混音、验收。
 
+### 试剪前核对主画面
+
+1. 把本人讲述标成 `A-roll`，截图、实拍或录屏标成 `B-roll`，解释关系的动效标成 `motion`。在真人背后加大字，主画面仍是本人。
+2. 新工程把原件与可上屏的副本分开。原件可放 `raw/broll/`，去掉头像、昵称、账号和二维码后的副本放 `remotion/public/broll/`。旧工程沿用已有工程目录。让 AGY 对照 [四镜示例](./skills/douyin-talking-head-edit/references/editing-example.md) 补全 `storyboard_manifest.json` 里的 `shots`，保留原时间线。
+3. 在工程目录运行分镜预检。通过后再写画面代码，试剪确认后再出全片。
+
+```bash
+SKILL="$HOME/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit"
+python3 "$SKILL/scripts/verify_hard_gates.py" --manifest storyboard_manifest.json --shots-only
+```
+
+预检核对分镜时段、画面用途、文件路径和媒体类型。素材是否与原话对应、是否脱敏、在手机上看不看得清，仍需对照原件和实际画面检查。交片时按 [完整检查命令](./skills/douyin-talking-head-edit/SKILL.md) 验收。
+
+有多个剪辑工程时，默认只读取当前工程及其上级剪辑工作区。可以用 `WUFENG_EDIT_ROOT` 指定工作区。若第 10 项提示规则不一致，先对照当前工作区与插件各自的 `AGENTS.md`，保留自己的改动，经确认再同步。
+
 ## 三、按需启用参考片巡检
 
 默认关闭。可手动把有权分析的视频交给 AGY。若希望定时检查公开作品，先安装 `yt-dlp`，再填写配置里每位作者的 `douyin_profile_url`。在同一终端运行以下命令。

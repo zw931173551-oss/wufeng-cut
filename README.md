@@ -4,6 +4,12 @@
 
 给反重力（Antigravity / AGY）用的竖屏口播剪辑工具包。输入一条带人声的 MOV 或 MP4，从分镜、封面、试剪到成片逐步确认。v4.3 公开版含 Remotion 工程模板、52 个动效、3 首合成配乐、触感音效及 21 项剪辑检查。
 
+## v4.3 分镜更新
+
+聊天时保留你的表情和停顿（A-roll）。说到“这条评论问我”就切到打过码的原图（B-roll），口播继续。要解释两个步骤之间的关系，再用动效（motion）。讲完回到真人。
+
+可以把口播和相关截图、录屏一起交给 AGY，也可以只给口播。缺少要展示的原始依据时，AGY 会先列出该补的镜头。已有工程只补 [分镜字段](./skills/douyin-talking-head-edit/references/editing-example.md)，不用重建工程。更新时重新下载 ZIP 并运行安装脚本即可。
+
 ## 第一次使用
 
 1. 准备一台 Mac，安装反重力、Python 3.9 或更高版本、Node.js 22 或更高版本、npm、FFmpeg（含 ffprobe）和 Chrome、Chromium 或 Edge。Apple Vision 抠像和像素检查还需 Xcode 命令行工具。首次创建工程时，若没有可复用的依赖，需要联网安装 Remotion。
