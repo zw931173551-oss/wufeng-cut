@@ -26,10 +26,7 @@ export const ChapterProgressBar: React.FC<{
         width: 984,
         height: 38,
         padding: '4px 16px',
-        borderRadius: 10,
-        backgroundColor: 'rgba(10, 14, 24, 0.56)',
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)',
+        backgroundColor: 'transparent',
         pointerEvents: 'none',
         zIndex: 80,
         boxSizing: 'border-box',
@@ -47,7 +44,6 @@ export const ChapterProgressBar: React.FC<{
                 fontWeight: active ? 800 : 500,
                 letterSpacing: '0.02em',
                 color: active ? '#FFFFFF' : 'rgba(226, 232, 240, 0.70)',
-                textShadow: '0 1px 4px rgba(0, 0, 0, 0.65)',
                 whiteSpace: 'nowrap',
               }}
             >

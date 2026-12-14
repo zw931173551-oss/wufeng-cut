@@ -46,7 +46,7 @@ install_tree() {
   rsync "${opts[@]}" "$src/" "$dst/"
 }
 
-echo "[1/4] 安装口播剪辑插件 v4.3 到 $AGY_PLUGIN_DIR"
+echo "[1/4] 安装无锋口播 v5.0 到 $AGY_PLUGIN_DIR"
 install_tree "$PKG_DIR" "$AGY_PLUGIN_DIR" agy "skills/douyin-talking-head-edit/"
 SKILL_SCRIPTS="$AGY_PLUGIN_DIR/skills/douyin-talking-head-edit/scripts"
 MOTION_SCRIPTS="$AGY_PLUGIN_DIR/skills/douyin-talking-head-edit/assets/motion-library/scripts"
@@ -73,10 +73,12 @@ echo " [3/4] 构建本地零真人动效总库索引 + 自进化对标吸收闭�
 echo "========================================================"
 python3 "$MOTION_SCRIPTS/build_pure_catalog.py"
 python3 "$MOTION_SCRIPTS/absorb_benchmark_effect.py" --self-test
+python3 "$SKILL_SCRIPTS/wufeng.py" read >/dev/null
+echo "无锋口播主文、六份参考、技术底线和组件索引可读取。"
 
 echo ""
 echo "========================================================"
-echo " [4/4] 实跑 21 道零冲突硬门禁 + 0/+2/+4 半音共享混音自检"
+echo " [4/4] 实跑 21 项剪辑检查 + 0/+2/+4 半音共享混音自检"
 echo "========================================================"
 python3 "$SKILL_SCRIPTS/verify_hard_gates.py" --self-test
 python3 "$SKILL_SCRIPTS/verify_animation_events.py" --self-test
@@ -92,4 +94,4 @@ echo "AGY 插件安装和本机自检完成。每日巡检需单独启用。"
 echo "👉 如需开启每天 21:30 自动巡检对标抖音账号新视频，可随时运行："
 echo "   python3 \"$MOTION_SCRIPTS/daily_douyin_benchmark_sync.py\" --install-timer"
 echo "👉 现在直接打开反重力 (AGY)，把任意口播视频丢进对话说："
-echo "   “按 douyin-talking-head-edit 剪辑 Skill 帮我初始化并剪出这条视频” 即可直接开剪！"
+echo "   “用无锋口播先听原片，给我看封面、标题和文案” 即可开始！"

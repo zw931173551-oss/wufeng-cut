@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/Vincentwei1021/video-talkcraft",
+  "gallery": "https://vincentwei1021.github.io/video-talkcraft/",
+  "demo": "https://vincentwei1021.github.io/video-talkcraft/demos/split-compare-slider/index.html",
+  "slug": "split-compare-slider",
+  "source": "template/cards/split-compare-slider.tsx",
+  "recipe": "references/cards/split-compare-slider.md",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "upstreamFilesSha256": {
+    "template/cards/split-compare-slider.tsx": "0fe6c944cc9b8144229a35576ff49c7482bc39a1de2e67001b82019e8992f475",
+    "references/cards/split-compare-slider.md": "177aea125a211c810fa6b5799fc79e53b01481f6d1fe039f6f6981f07ec709dc",
+    "demos/split-compare-slider/index.html": "7bc49db14ffce7c8ea7d666f2926115f61384aae5cdcf08b65d783f2fefa5cf8",
+    "LICENSE": "ebe8b7ad95a04a78e6f233db4ffcfa2c03a1d8cfa2c49d537658b36e81603b7c",
+    "demos/_lib/media/p-1043.jpg": "fbfc1389bb10bc784449fa36df86edc91d4ba620e4e199adb5bfaeb61a27e4d7",
+    "demos/_lib/media/ATTRIBUTION.md": "2b62437d16ae4a6fbffd6ad6ee92c612e5d21cffadf7def9c3384b32f763a00a"
+  },
+  "demoImage": {
+    "filename": "p-1043.jpg",
+    "author": "Christian Joudrey",
+    "title": "River beneath Yosemite cliffs",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "original": "https://unsplash.com/photos/mWRR1xj95hg",
+    "metadata": "https://picsum.photos/id/1043/info",
+    "demoAsset": "https://vincentwei1021.github.io/video-talkcraft/demos/_lib/media/p-1043.jpg",
+    "demoAndPublicBytesMatched": true
+  }
+}

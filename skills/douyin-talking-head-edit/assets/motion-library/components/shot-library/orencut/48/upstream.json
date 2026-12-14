@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+  "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+  "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/spotlight-hero-card.mp4?v=1790980736873",
+  "galleryIndexRevision": "bdd94be16d60fa8f",
+  "slug": "spotlight-hero-card",
+  "styleKey": "spotlight-hero-card",
+  "source": "demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx",
+  "recipe": "references/shots/opening/spotlight-hero-card.md",
+  "license": "Apache-2.0",
+  "upstreamFilesSha256": {
+    "demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx": "9cbd6248c7bc104b8ed1687048a3e1356ce1ca055ebbdbb3d2bebcc5a95def27",
+    "references/shots/opening/spotlight-hero-card.md": "1b3ff6146e51d32c5e8219399fdad6a1dbcaf938da77d60fd4a3a71b1f46a7cb",
+    "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+    "demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+    "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+    "demos/_fixtures/PageCam2D.tsx": "36b3b90680df7e99f0ced02f135181d7037f74c33a4f425cc01f7a110d20f69a",
+    "demos/_textures/live-layout.json": "dd99140e7806f0de58c91f98a4a5c2ef0b3e793817b46529e4f9e23b57186869",
+    "demos/_textures/projects-full.png": "685466cebc1f2c08076e975c72003abda096c0bd0cd7b8880baba22e227f7d3d",
+    "demos/_textures/card4.png": "26dff0fc4e4efe529c4002ef9703b827ba9d9a00d05cbcc9136bc88d385134ad",
+    "demos/_textures/card4-hires.png": "2d31a711702e7c4a4aea939717338141dbc81c490facea9691705f003e904b26"
+  }
+}

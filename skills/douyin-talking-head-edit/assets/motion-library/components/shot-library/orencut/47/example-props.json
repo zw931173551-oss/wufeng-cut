@@ -1,0 +1,18 @@
+{
+  "panels": {
+    "chart": {
+      "title": "Performance",
+      "detail": "Measure render throughput"
+    },
+    "kpi": {
+      "number": "04",
+      "title": "Key metrics",
+      "detail": "Monitor every render"
+    }
+  },
+  "depthScale": 0.9,
+  "accentColor": "#4358db",
+  "title": "Built to edit.",
+  "subtitle": "Every tool, one workspace.",
+  "brandLabel": "FRAME STUDIO"
+}

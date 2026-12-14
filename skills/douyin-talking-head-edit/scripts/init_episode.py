@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-通用 AGY 一键新建口播剪辑工程脚手架（v4.3 · 零硬编码路径、自包含 52+ 款真 TSX 组件与 30fps 抠像器）
+通用 AGY 一键新建口播剪辑工程脚手架（v5.0 · 零硬编码路径、自包含索引中的真 TSX 组件与 30fps 抠像器）
 功能：
 1. 在任意目录创建标准剪辑工程（raw/, assets/matting/, audio/tracks/, qa/stills/, output/, remotion/, scripts/）；
-2. 将本 Skill 内置的 Remotion 4.0 模板（含 x=540 全宽对称 ChapterProgressBar / CleanCaptions / 柱子哥融景 TzSpatialStage）与全部 52+ 款真 TSX 组件（含自进化 absorbed-custom/）一键部署至 remotion/src/lib/；
+2. 将本 Skill 内置的 Remotion 4.0 模板（含 x=540 全宽对称 ChapterProgressBar / CleanCaptions / 柱子哥融景 TzSpatialStage）与索引中的真 TSX 组件（含自进化 absorbed-custom/）一键部署至 remotion/src/lib/；
 3. 自动为当前 Mac 芯片编译 Apple Vision 30fps 真人抠像工具 fill_matting_30fps（跨平台优雅回退）；
 4. 若传入 --video <原视频.mov/.mp4>，自动探测时长/帧率，导出 16kHz 单声道 ASR 校轴音频 audio/voice_16k.wav、44.1kHz 立体声混音母带 audio/voice.wav、3:4 恒定 30fps 底片 remotion/public/talking_head.mp4（含前 6 帧 0.20s 封面占位对齐）与初始 edl.json；
 5. 自动复用本机已有 node_modules 缓存或按 --install-deps 自动执行 npm install。
@@ -68,6 +68,9 @@ def scaffold_episode(
     install_deps: bool = True,
 ) -> dict:
     project_dir = project_dir.resolve()
+    active = ("remotion/src", "raw", "edl.json", "audio/voice.wav", "storyboard_manifest.json")
+    if any((project_dir / name).exists() for name in active):
+        raise FileExistsError("已有剪辑工程或素材。续剪请直接沿用，禁止用初始化覆盖原素材、分镜或已改组件。")
     motion_lib = resolve_motion_lib()
 
     for sub in ("raw", "assets/matting", "audio/tracks", "qa/stills", "output", "scripts", "remotion"):
@@ -87,7 +90,7 @@ def scaffold_episode(
     (project_dir / "raw" / "broll").mkdir(exist_ok=True)
     (rem_dir / "public" / "broll").mkdir(parents=True, exist_ok=True)
 
-    # 2. 部署全部 52+ 款纯代码真 TSX 组件（含 absorbed-custom 自进化目录）至 remotion/src/lib/
+    # 2. 部署索引中的纯代码真 TSX 组件（含 absorbed-custom 自进化目录）至 remotion/src/lib/
     lib_dst = rem_dir / "src" / "lib"
     lib_dst.mkdir(parents=True, exist_ok=True)
     copied_families = []
@@ -190,7 +193,7 @@ def scaffold_episode(
 
     default_bgm_path = motion_lib / "bgm" / "crisp_studio_108bpm.m4a"
     if not default_bgm_path.is_file():
-        for cand_name in ("The-King-Paperman.m4a", "silicon_flow_118bpm.m4a", "neon_pulse_128bpm.m4a"):
+        for cand_name in ("silicon_flow_118bpm.m4a", "neon_pulse_128bpm.m4a"):
             if (motion_lib / "bgm" / cand_name).is_file():
                 default_bgm_path = motion_lib / "bgm" / cand_name
                 break
@@ -211,7 +214,7 @@ def scaffold_episode(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="通用 AGY 一键新建 Remotion 4.0 口播剪辑工程脚手架 (v4.3)")
+    ap = argparse.ArgumentParser(description="通用 AGY 一键新建 Remotion 4.0 口播剪辑工程脚手架 (v5.0)")
     ap.add_argument("--project-dir", type=Path, required=True, help="新建或初始化的剪辑工程目录")
     ap.add_argument("--video", type=Path, default=None, help="可选：原始口播视频路径 (.mov/.mp4)")
     ap.add_argument("--no-install-deps", action="store_true", help="跳过自动 npm install（仅拷贝骨架与组件库）")

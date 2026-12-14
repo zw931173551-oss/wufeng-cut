@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-抖音口播剪辑全局硬门禁自动校验器（v4.3 · 21 道零冲突死命令 + 柱子哥融景/跨库双模兼容 + 真动态防死帧 + EDL剪口消切版）
+抖音口播剪辑全局硬门禁自动校验器（v5.0 · 21 道零冲突死命令 + 柱子哥融景/跨库双模兼容 + 真动态防死帧 + EDL剪口消切版）
 只要剪视频，渲染前与成片后必须跑通本脚本；任一红线违规直接非零退出拦截。
 
 内置 21 道零冲突拦截清单：
@@ -8,7 +8,7 @@
 7. 100% 动效总库真 Remotion 代码动画（兼容默认 zhuzige_fusion 柱子哥统一融景模式与 hybrid 跨库混搭模式，0静态PPT）。
 8. 不可变混音宪法（人声100% / BGM-40% / SFX-50% 经唯一共享引擎 mix_episode_audio.py 实测分轨 + 原生 0/+2/+4 半音无损升调 + 0空响）。
 9. 前置三件套（美式前刺400%锁脸小人物大字封面 + Frame 0-5原生嵌封Frame 6零黑屏 + 默认原厂 CleanCaptions 纯白磨砂字幕 / 可选单色高亮 + 脱敏0二维码）。
-10. 禁用 npx + 显式归档 SHA-256 + 自动落账 + immutable_iron_rules.json 只增不删回归锁 + 知识库同步。
+10. 禁用 npx + 显式归档 SHA-256 + immutable_iron_rules.json 只增不删回归锁。
 11~13. 音画章节边界0窜章、全画幅 x=540 正中对称 + 原生 Swift inspect_stills 像素自查、相邻舞台 seamNext/seamPrev 无缝交接0微缝。
 14. 永久废除 split-half + 抖音安全区红线（人物 pip_bbox 右沿<=870、底沿<=1115；兼容柱子哥1:1实景↔无框抽离两态呼吸，不强迫凑5种人物框，不误杀全宽卡片右徽章）。
 15~16. 去PPT化真机脱敏实拍优先（自然实景口播占比正片>=28%、样片>=10%）、SVG pathLength=1 粘牢 + SparkleStar 四芒星 + 永久废除黄闪电 CatColorizeReveal。
@@ -89,7 +89,7 @@ ADVANCED_STYLE_COMPONENTS = {
 DEFAULT_CAPTURE_SHELLS = {"CatFisheyeFocusZoom", "UICallout", "FocusCard"}
 BANNED_COMPONENTS = {"CatColorizeReveal", "split-half", "FlexibleCoverLayouts"}
 BORDERLESS_BREATHING_MODES = {"borderless-cutout", "spatial-cutout", "hero-cutout", "fullbleed-none"}
-RESIDENT_CLASSIC_BGMS = {"crisp_studio_108bpm.m4a", "The-King-Paperman.m4a"}
+RESIDENT_CLASSIC_BGMS = {"crisp_studio_108bpm.m4a"}
 
 JSX_TAG_RE = re.compile(r"<([A-Z][A-Za-z0-9_]*)\b")
 DEF_PROP_RE = re.compile(r"\bdef\s*=\s*\{\s*([A-Za-z0-9_]+Def)\s*\}")
@@ -652,8 +652,9 @@ def check_manifest(
             capture_shells.add(nm)
 
     is_short_preview = 300 <= total_frames < 1800
-    is_full_episode = total_frames >= 1800
-    enforce_structural = total_frames >= 300
+    kind = (doc.get("workflow") or {}).get("kind") if isinstance(doc.get("workflow"), dict) else None
+    is_full_episode = kind == "full" or (kind != "sample" and total_frames >= 1800)
+    enforce_structural = total_frames >= 300 or is_full_episode
 
     # 1. GATE-2 防干晾：任意视觉推进间隔 <= 3.5s
     beat_frames = sorted({int(e["frame"]) for e in doc.get("visual_beats", [])} | {int(s["f0"]) for s in stages})
@@ -665,7 +666,7 @@ def check_manifest(
             if gap_s > max_gap_s:
                 max_gap_s = gap_s
                 worst_pair = (beat_frames[i], beat_frames[i + 1])
-        if max_gap_s > 3.55:
+        if max_gap_s > 3.5:
             errors.append(
                 f"[GATE-2 防干晾失败] 最大视觉静止间隔 {max_gap_s:.2f}s > 3.50s (帧 {worst_pair[0]}..{worst_pair[1]})"
             )
@@ -715,7 +716,7 @@ def check_manifest(
             errors.append(f"[GATE-14 废除半屏分屏] 场景 {st['id']} 使用了已永久废除的 split-half")
         if mode:
             modes.add(mode)
-            # 无框透明呼吸抠像允许贯通全片（柱子哥融景标准），仅对带硬框的圆气泡/方框限制连续重复
+            # 这里只按带框窗口检查重复。实际人物位置、透明度、连续出镜和审片见 wufeng.py。
             if mode not in BORDERLESS_BREATHING_MODES:
                 if mode == last_framed_mode:
                     consec_framed_mode += 1
@@ -764,6 +765,10 @@ def check_manifest(
             # A-roll is the upper bound, not every frame without a component is the presenter.
             counts = shot_stats["frames"]
             fs_pct = min(fs_pct, 100.0 * counts["A-roll"] / sum(counts.values()))
+        if kind in ("sample", "full") and not shot_errors and shot_stats:
+            # Per-shot estimate only. The delivery check measures actual candidate frames.
+            natural=sum((q["f1"]-q["f0"]) for q in doc["shots"] if q.get("mode")=="room" and q["role"]=="A-roll")
+            fs_pct=100.0*natural/max(1,sum(shot_stats["frames"].values()))
         min_fs_pct = 28.0 if is_full_episode else 10.0
         if fs_pct < min_fs_pct:
             errors.append(f"[GATE-15 去PPT化失败] 自然实景真人口播占比仅 {fs_pct:.1f}% (<{min_fs_pct:.0f}%)")
@@ -1075,7 +1080,7 @@ def run_self_test() -> int:
         missing_tags = [t for t in expected_tags if not any(t in e for e in errs_bad)]
         assert not missing_tags, f"红测漏拦门禁: {missing_tags}; actual={errs_bad}"
 
-        # 2. 绿测：v4.3 柱子哥融景 + 猫学长/白模真组件 + crisp_studio 常驻曲 + 纯白字幕 + F591 剪口完美掩蔽 -> 0 报错！
+        # 2. 绿测：v5.0 柱子哥融景 + 猫学长/白模真组件 + crisp_studio 常驻曲 + 纯白字幕 + F591 剪口完美掩蔽 -> 0 报错！
         good_tz_tsx = tmp / "GoodTz25.tsx"
         good_tz_tsx.write_text(
             """
@@ -1249,14 +1254,14 @@ def run_self_test() -> int:
         assert not doc_errs, f"不可变底层文本回归锁失败: {doc_errs}"
 
         print(
-            f"SELF_TEST_OK (v4.3 · 21道门禁 · A-roll/B-roll/motion): 红测 {len(errs_bad)} 条 + 柱子哥融景绿测 + 0/+2/+4半音共享混音实测 + 不可变文档锁 + inspect_stills 全部 PASS "
+            f"SELF_TEST_OK (v5.0 · 21道门禁 · A-roll/B-roll/motion): 红测 {len(errs_bad)} 条 + 柱子哥融景绿测 + 0/+2/+4半音共享混音实测 + 不可变文档锁 + inspect_stills 全部 PASS "
             f"(bgm_gap={meas['bgm_below_voice_db']}dB, sfx_gap={meas['sfx_peak_below_voice_db']}dB)。"
         )
     return 0
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="抖音口播剪辑全局硬门禁自动校验器 v4.2（21 道零冲突死命令 + 真实分轨分贝 + 连续帧防死卡 + EDL消切）")
+    ap = argparse.ArgumentParser(description="抖音口播剪辑全局硬门禁自动校验器 v5.0（21 道零冲突死命令 + 真实分轨分贝 + 连续帧防死卡 + EDL消切）")
     ap.add_argument("--manifest", type=Path, help="分镜与组件边界清单 JSON")
     ap.add_argument("--tsx", type=Path, help="主成片 TSX 源码（静态红线扫描与双向真值核验）")
     ap.add_argument("--edl", type=Path, help="edl.json 路径（反算抠像源帧 + Gate 21 剪口消切核验）")
@@ -1283,9 +1288,13 @@ def main() -> int:
             if not isinstance(doc, dict):
                 raise ValueError("分镜应为 JSON 对象")
             errors, shot_stats = check_shot_plan(doc, args.manifest.resolve().parent, args.ready_index)
+            if not errors:
+                for i,shot in enumerate(doc["shots"],1):
+                    if not str(shot.get("presenter") or "").strip():
+                        errors.append(f"[GATE-1] 第{i}镜未写人物形式与位置（纯展示须附用户依据）")
         except (OSError, ValueError) as exc:
             errors, shot_stats = [f"[GATE-1] 分镜无法读取 {exc}"], {}
-        print(json.dumps({"scope": "shots-only", "ok": not errors, "errors": errors,
+        print(json.dumps({"scope": "shots-only", "delivery_approved": False, "ok": not errors, "errors": errors,
                           "stats": shot_stats}, ensure_ascii=False, indent=2))
         return 1 if errors else 0
 
@@ -1317,6 +1326,16 @@ def main() -> int:
             pass
     if args.tsx and args.tsx.exists():
         all_errors.extend(check_tsx_source(args.tsx))
+    # 对使用本期场景入口的常规命令也检查人物、进度条与字幕，不依赖文字声明。
+    if args.manifest and args.tsx and args.tsx.name=="EpisodeMain.tsx":
+        try:
+            from wufeng import check_tree
+            m=json.loads(args.manifest.read_text())
+            bar=args.tsx.parent.parent/"components/ChapterProgressBar.tsx"
+            required=any(not (s.get("mode")=="off" and s.get("off_quote")) for s in m.get("shots",[]))
+            all_errors.extend(check_tree(args.tsx.read_text(),bar.read_text(),m.get("workflow",{}),required))
+        except (ValueError,OSError,TypeError) as exc:
+            all_errors.append("[GATE-14] 无法实查入口或章节条: "+str(exc))
     if args.stills_dir:
         e, w = check_stills_visual_balance(args.stills_dir, check_center=args.check_center)
         all_errors.extend(e)
@@ -1342,7 +1361,7 @@ def main() -> int:
     if args.check_docs:
         all_errors.extend(check_immutable_docs(args.manifest.resolve().parent if args.manifest else None))
 
-    out = {"ok": len(all_errors) == 0, "errors": all_errors, "warnings": all_warnings, "stats": stats}
+    out = {"scope": "technical-only", "delivery_approved": False, "ok": len(all_errors) == 0, "errors": all_errors, "warnings": all_warnings, "stats": stats}
     print(json.dumps(out, ensure_ascii=False, indent=2))
     return 0 if out["ok"] else 1
 

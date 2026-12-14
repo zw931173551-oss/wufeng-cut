@@ -1,0 +1,108 @@
+{
+  "sourceId": "7708581319843794191",
+  "sourceUrl": "https://www.douyin.com/video/7708581319843794191",
+  "fps": 30,
+  "durationInFrames": 191,
+  "canvas": [
+    1920,
+    1080
+  ],
+  "sceneOrder": [
+    "wall",
+    "atlas",
+    "white",
+    "motion",
+    "white-return",
+    "exit"
+  ],
+  "tracks": [
+    {
+      "id": "wall",
+      "x": 0,
+      "y": 0,
+      "sourceStart": 139,
+      "sourceEnd": 185,
+      "file": "wall.mp4",
+      "frames": 46,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "f38d0188e396ba3a54ecd8579c31e37c486151387bc1f8d64e1d439c1f6921d3"
+    },
+    {
+      "id": "atlas",
+      "x": 0,
+      "y": 0,
+      "sourceStart": 181,
+      "sourceEnd": 226,
+      "file": "atlas.mp4",
+      "frames": 45,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "1d50a346ea2b3c33470768e0720164d2bd7fe7303581d93c08cf87903b8156f4"
+    },
+    {
+      "id": "white",
+      "x": 0,
+      "y": 0,
+      "sourceStart": 222,
+      "sourceEnd": 269,
+      "file": "white.mp4",
+      "frames": 47,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "bf7d7cfdbd30780fbfdb041c514547ce8bab1e0e8aaefbf23dfb0eeeb8db6a72"
+    },
+    {
+      "id": "motion",
+      "x": 0,
+      "y": 0,
+      "sourceStart": 266,
+      "sourceEnd": 326,
+      "file": "motion.mp4",
+      "frames": 60,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "941e852347f85953e729d8895807d93eea9a3aade1d11a4c854cbb87139ac024"
+    },
+    {
+      "id": "white-return",
+      "x": 0,
+      "y": 0,
+      "sourceStart": 322,
+      "sourceEnd": 330,
+      "file": "white-return.mp4",
+      "frames": 8,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "657185576ca2aa6ab51fed5af0bd12fff94b4e2b7ef7f016767874e88e931aab"
+    },
+    {
+      "id": "exit",
+      "x": 0,
+      "y": 0,
+      "sourceStart": 328,
+      "sourceEnd": 330,
+      "file": "exit.mp4",
+      "frames": 2,
+      "width": 1632,
+      "height": 1080,
+      "sha256": "415095d4d4833a9fd99330858acfeb104f3d72b7fd6afcceb456a6ccbf036099"
+    },
+    {
+      "id": "spoke-caption",
+      "x": 592,
+      "y": 998,
+      "file": "spoke-caption.mp4",
+      "frames": 12,
+      "width": 736,
+      "height": 68,
+      "sha256": "b051db6a9d43432b7051699669ffa2690e47e4df660b6a7a1d3fbdb0d8052f30"
+    }
+  ],
+  "audio": {
+    "file": "source-mix.m4a",
+    "offset": 0,
+    "duration": 6.366666666666666,
+    "sha256": "43530de5a0956e7ffda034e0d5a2b84b25fee053014d9a9c6f2f72b8498889a9"
+  }
+}

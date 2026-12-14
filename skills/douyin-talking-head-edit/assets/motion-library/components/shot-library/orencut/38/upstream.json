@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+  "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+  "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/carousel-3d.mp4?v=1790980736784",
+  "galleryIndexRevision": "bdd94be16d60fa8f",
+  "slug": "carousel-3d",
+  "styleKey": "carousel-3d",
+  "source": "demos/ui-entrance/carousel-3d/Carousel3D.tsx",
+  "recipe": "references/shots/ui-entrance/carousel-3d.md",
+  "license": "Apache-2.0",
+  "upstreamFilesSha256": {
+    "demos/ui-entrance/carousel-3d/Carousel3D.tsx": "668d302c60605cc156537635c2fb481a2006bf0b5877511324a25410220fc9d4",
+    "references/shots/ui-entrance/carousel-3d.md": "b4d7033263bc670718df2c72127c5cab57c75aab2e3a9d80255b6e743cd05258",
+    "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+    "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+    "demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+    "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842"
+  }
+}

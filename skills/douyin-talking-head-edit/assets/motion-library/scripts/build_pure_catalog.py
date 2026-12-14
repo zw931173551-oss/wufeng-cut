@@ -4,7 +4,7 @@
 通用 AGY 零硬编码动效总库与白名单构建器（v4.3 · 支持自进化吸收组件 absorbed-custom 自动注册）
 - 零外部个人路径依赖：100% 基于相对总库目录 LIB 自动扫描 components/、sfx/、bgm/；
 - 自动将 `components/absorbed-custom/*.tsx` 新提炼留用的对标好动效编入 `catalog.json` 与 `remotion_ready_index.json`（过 Gate 19 白名单）；
-- 兼容自包含精简包（仅含 52+ 款真 Remotion TSX）与全量扩展灵感包（含 fredtalk-open / adunext-open / zjucat-open / oss-motion-primitives）。
+- 兼容自包含精简包（按实际索引计数）与全量扩展灵感包（含 fredtalk-open / adunext-open / zjucat-open / oss-motion-primitives）。
 """
 from __future__ import annotations
 
@@ -478,7 +478,7 @@ def build_remotion_ready_index(
 
     return {
         "schema": 1,
-        "version": "4.3",
+        "version": "5.0",
         "updated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "counts": {
             "total_ready": len(ready_components),
@@ -503,6 +503,31 @@ def build_remotion_ready_index(
     }
 
 
+def merge_shot_library(root, catalog, ready):
+    """Retain individually render-tested local shots across routine catalog rebuilds."""
+    manifest = root / "source-library/oren-shot/inventory.json"
+    if not manifest.exists():
+        return
+    collection = json.loads(manifest.read_text(encoding='utf-8'))
+    rows = collection['items']
+    families = ('video_shotcraft', 'orencut')
+    names = {c['name'] for c in ready['ready_components']}
+    for c in rows:
+        if c["name"] in names or not (root / c['code_rel_path']).is_file():
+            raise ValueError("Missing or duplicate local shot: " + c['name'])
+        names.add(c["name"])
+    for key in families:
+        group = [c for c in rows if c['family'] == key]
+        catalog[key] = group
+        catalog["counts"][key] = ready["counts"][key] = len(group)
+    catalog["source_scenes"] = collection["source_scenes"]
+    catalog["media_templates"] = collection["templates"]
+    ready['ready_components'].extend(rows)
+    ready["counts"]["total_ready"] = len(ready['ready_components'])
+    for data in (catalog, ready):
+        data["shot_library"] = {"manifest": "source-library/oren-shot/inventory.json", **collection["versions"]}
+
+
 def main() -> int:
     wm = build_whitemodels()
     tz = build_tz_pure()
@@ -515,7 +540,7 @@ def main() -> int:
 
     catalog = {
         "title": "零真人纯代码自进化动效总库（通用 AGY 自包含版）",
-        "version": "4.3",
+        "version": "5.0",
         "updated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "rule": "100% 零外人头像/视频；支持每日对标巡检拆解新招并提炼为 absorbed-custom 纯代码 TSX 留作己用。",
         "counts": {
@@ -538,10 +563,11 @@ def main() -> int:
         "sfx": sfx,
         "bgm": bgm_tracks,
     }
+    ready_idx = build_remotion_ready_index(ddde, tz, zc_pure, wm, yy_comps, absorbed, sfx, bgm_tracks)
+    merge_shot_library(LIB, catalog, ready_idx)
     out_p = LIB / "catalog.json"
     out_p.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    ready_idx = build_remotion_ready_index(ddde, tz, zc_pure, wm, yy_comps, absorbed, sfx, bgm_tracks)
     ready_p = LIB / "remotion_ready_index.json"
     ready_p.write_text(json.dumps(ready_idx, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Built catalog.json & remotion_ready_index.json:", ready_idx["counts"])

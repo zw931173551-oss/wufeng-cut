@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+  "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+  "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/multiplane.mp4?v=1790980736798",
+  "galleryIndexRevision": "bdd94be16d60fa8f",
+  "slug": "depth-layer-moves",
+  "styleKey": "multiplane",
+  "source": "demos/camera/depth-layer-moves/MultiplaneReal.tsx",
+  "recipe": "references/shots/camera/depth-layer-moves.md",
+  "license": "Apache-2.0",
+  "upstreamFilesSha256": {
+    "demos/camera/depth-layer-moves/MultiplaneReal.tsx": "e8e37c70be5ff62eaba0000b82886b7c0411a47d9a9fbb8c94e7fee5278017b3",
+    "references/shots/camera/depth-layer-moves.md": "80131fdf2b562c3ee38a9a2eb24dbbf66ccce7a5e4a4a0fc1ae8c3af55807fd7",
+    "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+    "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+    "demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+    "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+    "demos/_textures/live-layout.json": "dd99140e7806f0de58c91f98a4a5c2ef0b3e793817b46529e4f9e23b57186869",
+    "demos/_textures/card1.png": "91e5ff3d3a786eea1ac42f2cb3c6083fae6c3ddf214b80dfa9a7e70d250948f9",
+    "demos/_textures/card2.png": "ea6f1bc6b774bbd81be54ea63d8c15a0025f47adfeeedd8529b002832ff70e49",
+    "demos/_textures/card3.png": "e8e7331f7b7aaf592f4db54eb28d248ba17cd12fbfa237cd3a959b13b0da92fd",
+    "demos/_textures/card4.png": "26dff0fc4e4efe529c4002ef9703b827ba9d9a00d05cbcc9136bc88d385134ad",
+    "demos/_textures/card5.png": "7e548f79350cbc9a8a4f53db550401bacd85b2221112d175378bf46c5090feb1",
+    "demos/_textures/card6.png": "c7718be0c1238cd6b66d704e76cf403d92e11182faa6a56901b221066ed4c081",
+    "demos/_textures/card7.png": "a0820ad18551c1503a9c4bfb75c74b65381ba428e085b288856cd418f605a233",
+    "demos/_textures/card8.png": "fcec883f6fb03ff2313d91f7b647af20fa59451580af387a34d0a1f5088d1b45",
+    "demos/_textures/card9.png": "bb508ce0058265fa7175cffe512c10e371121b4548eebdb69ba6ab2b83d6c613",
+    "demos/_textures/card10.png": "615736608714f4d4162fa2bd1abd557252c933bec5d32ca0975079bdac593f63",
+    "demos/_textures/projects-full.png": "685466cebc1f2c08076e975c72003abda096c0bd0cd7b8880baba22e227f7d3d",
+    "demos/_textures/card4-hires.png": "2d31a711702e7c4a4aea939717338141dbc81c490facea9691705f003e904b26"
+  }
+}

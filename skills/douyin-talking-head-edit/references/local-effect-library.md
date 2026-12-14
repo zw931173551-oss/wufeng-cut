@@ -1,31 +1,8 @@
-# 本地纯代码自进化动效总库与音画资产映射（v4.3 · 通用 AGY 自包含版）
+# 同一套动效库贯穿本期
 
-> 永久单一事实源位于 `~/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit/assets/motion-library/`；**严禁在任何目录留存对标博主人脸切片或原视频（拆解提炼纯代码 TSX 后立即用完即焚）**。
-
-## 一、核心索引与自进化命令入口
-- **总库完整索引**：`assets/motion-library/catalog.json`
-- **Gate 19 可编译白名单**：`assets/motion-library/remotion_ready_index.json`
-- **4 步调库与维度分类法**：`assets/motion-library/taxonomy.json`
-- **每日对标抖音账号自动抓取巡检（含一键开启 macOS 每日 21:30 定时任务）**：
-  - 开启定时巡检：`python3 ~/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit/assets/motion-library/scripts/daily_douyin_benchmark_sync.py --install-timer`
-  - 立即巡检/扫描投喂箱：`python3 ~/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit/assets/motion-library/scripts/daily_douyin_benchmark_sync.py`
-- **拆解对标好视频 + 提炼无真人纯代码 TSX 永久留作己用 + 用完即焚**：
-  - 拆解新视频节奏与关键帧：`python3 ~/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit/assets/motion-library/scripts/absorb_benchmark_effect.py --analyze "<抖音分享链接或本地MP4>" --name "新招拆解"`
-  - 吸收纯代码 TSX 进白名单并焚毁原片：`python3 ~/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit/assets/motion-library/scripts/absorb_benchmark_effect.py --register-tsx "<NewComp.tsx>" --title "<动效名>" --burn-temp "<临时拆解目录>"`
-- **每周 5 大开源动效仓库增量同步**：`python3 ~/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit/assets/motion-library/scripts/weekly_sync_benchmarks.py`
-- **重建总库与白名单索引**：`python3 ~/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit/assets/motion-library/scripts/build_pure_catalog.py`
-
-## 二、纯代码组件构成（100% 零外人人脸）
-| 来源模块 | 本地相对路径 | 实盘状态与画幅特性 |
-| :--- | :--- | :--- |
-| **柱子哥 TzFilm 纯代码版** | `components/tzfilm-pure/Tz*.tsx` (6 款) | 全矢量适配 `1080×1440` `3:4` 满屏对称舞台 |
-| **浙大猫学长纯代码版** | `components/zjucat-pure/Cat*.tsx` (5 款可用) | 3D 屏摄推镜、实证荧光标注、聚光灯金句、游标时间轴、CLI 调度流 |
-| **自研 3D/HUD 白模骨架** | `components/whitemodels/Wm*.tsx` (10 款) | 3D 阶梯叠卡、磁吸收拢、斜角多页轮播、扫光验真、多窗收敛 |
-| **一页枝鸥 Overlay Studio** | `components/yiyizhiou-overlay/` (25 款) | HUD 叙事叠层与数据高亮控件，0 断链相对路径 |
-| **六大高级视觉风格（可选）** | `components/ddde-styles/Ddde*.tsx` (6 款) | 谷歌光团、赛博全息、3D 微距、日系动漫、一镜到底、AI 接现实 |
-| **每日对标自进化吸收仓** | `components/absorbed-custom/*.tsx` | 吸收对标好动效后留给自己永久复用的纯代码 TSX（自动入白名单） |
-
-## 三、实听 SFX 与 BGM 资源池
-- **永久 SFX 池**：`assets/motion-library/sfx/`（`custom/` 轻巧触感短音 + `uisfx/` 312 款现代音色）
-  - 语义检索命令：`python3 ~/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit/assets/motion-library/scripts/match_sfx.py "卡片 翻页 磁吸" --top 5`
-- **内置配乐池**：`assets/motion-library/bgm/`（内置 CC0 免版权律动曲库，同时支持本地放入个人授权驻场曲 `The-King-Paperman.m4a`）
+- 默认使用本 Skill 的 assets/motion-library。显式指定库时保持初始化、调库、混音和验收同源。read 会检查 catalog.json、remotion_ready_index.json、taxonomy.json、组件文件和两套新仓库。若另有 wufeng-motion-library，对照它的索引、版本和选用源码。索引时间不能单独证明新旧，比较实际差异，不能把扫描到的目录当作已实渲。缺少的组件优先找用户已有的本机版本，不擅自联网、覆盖用户库或下载。
+- 选库四步。按逐字稿找动作词和因果。先找真实素材并标主画面。用语义查目录，比较相近组件的可读性、节奏、遮挡和适配成本。试渲关键帧、选择音色并复看动态。组件数量查当前索引，不使用旧文档静态数字。
+- OrenCut 适合截图碎裂、图层分解。Video Shotcraft 适合单选、光标引导、手绘标注。柱子哥 TzFilm 可用空间字与时间轴，浙大猫学长可用实证标记与聚焦，3D 白模适合收纳和结构关系，一页枝鸥适合轻量覆盖。按语义选用 absorbed-custom、ddde-styles。FredTalk、阿杜Next 和 Motion Primitives 的创意与源码须分清，未进入可用索引的不冒充可直接渲染组件。基准博主范围按 benchmark-creators.json，仅在用户要求对标时按授权使用。
+- 主舞台查白名单，保留来源与许可。每个舞台写组件、家族、实际相对路径、采用理由和 direct 或 adapted。direct 需本地原文件与库同哈希，改过布局、逻辑、时序或素材结构均如实标 adapted，写改了什么。保留同名外壳、内部另写不能标原样。小窗、描边、波形和辅助包装可自写，单独标 custom，不能计入库组件数量。没有合适的组件就注明不用。不能强塞新库，也不能把截图动画冒充真实操作。
+- 混音统一走本 Skill 的 scripts/mix_episode_audio.py。按语义用 scripts/match_sfx.py 选用 sfx/custom、uisfx 等。真实原声为首，关键触感与动作绑定。主时间轴的 animation_events.json 生成清单的 sfx_events，不维护两套独立时间点。经典驻场 crisp_studio_108bpm.m4a 可以跨片，其他曲按现行规则和授权选用。
+- 维护命令在 assets/motion-library/scripts，含 daily_douyin_benchmark_sync.py、weekly_sync_benchmarks.py、absorb_benchmark_effect.py、build_pure_catalog.py。只在用户明确要求维护时使用，不将巡检、定时安装、入库、清理或发布当成剪辑步骤。参考库不留对标博主原视频或脸部素材，勿把用户母带与截图当作临时参考销毁。

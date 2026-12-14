@@ -1,0 +1,24 @@
+{
+  "accent": "#1c73cf",
+  "brandLabel": "Frame Workspace",
+  "treeLabels": [
+    "Shot list",
+    "Storyboard",
+    "Exports"
+  ],
+  "tabLabels": [
+    "Shot list",
+    "New campaign",
+    "Editorial",
+    "Exports"
+  ],
+  "homeLabel": "Project",
+  "tasks": [
+    {
+      "n": "Export proof",
+      "who": "#138075",
+      "due": "Today",
+      "p": 0.87
+    }
+  ]
+}

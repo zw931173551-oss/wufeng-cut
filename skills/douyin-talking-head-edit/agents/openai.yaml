@@ -1,0 +1,4 @@
+interface:
+  display_name: "无锋口播"
+  short_description: "按口播选主画面和人物位置，先定封面与分镜，试剪后核验实片"
+  default_prompt: "用 $douyin-talking-head-edit 接着剪这条口播，沿用已确认的决定，先检查素材和流程冲突。"

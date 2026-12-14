@@ -62,12 +62,12 @@ async function main() {
   const memText = safeReadText(memFile).split(/\r?\n/).slice(0, 24).join('\n').trim();
 
   const msg = [
-    `[douyin-talking-head-edit · v4.3 通用 AGY 自包含 21 道零冲突硬门禁实时上下文]`,
-    `- 分镜先读 ${path.join(SKILL_DIR, 'references', 'editing-example.md')}。聊天和判断留 A-roll，评论、操作和结果用真实脱敏 B-roll，motion 只解释。按原声标明切入和回人点，缺素材先列缺口，不仿造实录。`,
-    `- 🎬 一键初始化新视频工程: python3 "${path.join(SKILL_DIR, 'scripts', 'init_episode.py')}" --project-dir "<新工程目录>" --video "<原口播视频.mp4>"`,
-    `- 🔒 唯一共享混音引擎(人声100%/BGM-40%/SFX-50% + 0/+2/+4半音升调): python3 "${path.join(SKILL_DIR, 'scripts', 'mix_episode_audio.py')}" --voice audio/voice.wav --manifest storyboard_manifest.json --out audio/mix_final.wav --tracks-dir audio/tracks --metrics-out audio/audio_metrics.json`,
-    `- 🛡️ 21 道零冲突硬门禁裁判器: python3 "${path.join(SKILL_DIR, 'scripts', 'verify_hard_gates.py')}" --manifest storyboard_manifest.json --check-docs --tsx remotion/src/scenes/EpisodeMain.tsx --edl edl.json --video output/final.mp4`,
-    `- 📦 自包含内置武器库: ${cnt.total_ready ?? 52} 款可编译真 Remotion 组件(柱子哥tz=${cnt.tzfilm_pure ?? 6} · 猫学长zjucat=${cnt.zjucat_pure ?? 5} · 3D白模wm=${cnt.whitemodels ?? 10} · 一页枝鸥yiyizhiou=${cnt.yiyizhiou_overlay ?? 25} · 可选ddde=${cnt.ddde_styles ?? 6}) + ${cnt.sfx_tactile_custom ?? 6} 款定制触感短音 + 内置经典驻场曲 crisp_studio_108bpm.m4a`,
+    `[无锋口播 · douyin-talking-head-edit 5.0]`,
+    `- 仅在口播相关任务中生效。动工程前运行 python3 "${path.join(SKILL_DIR, 'scripts', 'wufeng.py')}" read，完整读取主文、六份参考与技术底线。输出截断须补读。`,
+    `- 先核实授权与旧决定，听原片，定封面、标题和文案，每镜六问再出分镜。试剪确认后才剪全片。续剪不覆盖工程，单纯问答不剪辑。`,
+    `- 看真实截图、操作和结果时，同步讲话的人物退角让位。无黑底进度条。按内容选用库组件，区分原样、改编、自写和无需动效。`,
+    `- 按主文逐步执行 plan、source、inspect、finish。看实际导出，导演、观众、技术三遍自审并独立实听。禁止用自测通过代替验收。`,
+    `- 当前索引共 ${cnt.total_ready ?? '待核'} 个组件，含 OrenCut ${cnt.orencut ?? '待核'} 个和 Video Shotcraft ${cnt.video_shotcraft ?? '待核'} 个。默认使用公开版合成曲 crisp_studio_108bpm.m4a。`,
     memText ? `\n## 当前工程交接记忆\n${memText}` : '',
   ].filter(Boolean).join('\n');
 

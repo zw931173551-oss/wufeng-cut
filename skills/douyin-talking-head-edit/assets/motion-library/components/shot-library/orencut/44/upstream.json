@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+  "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+  "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/row-embed.mp4?v=1790980736857",
+  "galleryIndexRevision": "bdd94be16d60fa8f",
+  "slug": "row-embed",
+  "styleKey": "row-embed",
+  "source": "demos/ui-entrance/row-embed/RowEmbed.tsx",
+  "recipe": "references/shots/ui-entrance/row-embed.md",
+  "license": "Apache-2.0",
+  "upstreamFilesSha256": {
+    "demos/ui-entrance/row-embed/RowEmbed.tsx": "b2ba109f25afede1ffc98f507ad97cd3ef2180ea8a5532b1c860a393e5985b2a",
+    "references/shots/ui-entrance/row-embed.md": "fea67fd6cb7954c7ba0f38a5b040ca288c7681383e0210c900b3f66f791bb6b7",
+    "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+    "demos/_fixtures/PageCam2D.tsx": "36b3b90680df7e99f0ced02f135181d7037f74c33a4f425cc01f7a110d20f69a",
+    "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+    "demos/_textures/live-layout.json": "dd99140e7806f0de58c91f98a4a5c2ef0b3e793817b46529e4f9e23b57186869",
+    "demos/_textures/detail-full.png": "e724db69c405d68a57c8649c102e297969c9fecad233b0896c9c18a13eadd0a5"
+  }
+}

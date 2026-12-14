@@ -1,12 +1,12 @@
-# 口播剪辑 Skill v4.3 公开版使用指南
+# 无锋口播 Skill 5.0 公开版使用指南
 
 先按[首页说明](./README.md)安装。以下命令适用于 macOS。
 
 ## 一、包内自包含完整清单
 1. **`skills/douyin-talking-head-edit/SKILL.md` & `rules/AGENTS.md`**：**21 项剪辑检查**（柱子哥 `1:1` 实景夹层 + 两拍空间抽离 + 全画幅 `x=540` 正中对称 + 干净纯白字幕 + 每日对标自进化闭环）。
 2. **`assets/motion-library/`（全内置随包提供 + 自进化动效仓）**：
-   - **52 款 Remotion TSX 组件**：柱子哥 `tzfilm-pure`、浙大猫学长 `zjucat-pure`、3D 白模 `whitemodels`、一页枝鸥 `yiyizhiou-overlay`、可选 `ddde-styles`，以及专属自进化留用仓 `absorbed-custom/`；
-   - **每日对标自动抓取与动效吸收脚本套件（`assets/motion-library/scripts/`）**：
+   - **205 个 Remotion 组件**，含新加入的 Video Shotcraft、OrenCut 和原有的组件系列：柱子哥 `tzfilm-pure`、浙大猫学长 `zjucat-pure`、3D 白模 `whitemodels`、一页枝鸥 `yiyizhiou-overlay`、可选 `ddde-styles`，以及专属自进化留用仓 `absorbed-custom/`；
+   - **可选的对标巡检与动效吸收脚本（`assets/motion-library/scripts/`）**：
      - `daily_douyin_benchmark_sync.py` + `daily_douyin_creators.json`：每天定时巡检关注的抖音对标账号最新视频（支持 `--install-timer` 一键开启每日 `21:30` 自动巡检，需要本机授予必要权限）；
      - `absorb_benchmark_effect.py`：拆解看中的对标新视频节奏与关键帧，将提炼出的无真人纯代码 TSX 一键收入 `absorbed-custom/` 并自动注册进 `remotion_ready_index.json` 白名单留作己用，随后按需清理临时分析目录；
      - `weekly_sync_benchmarks.py`、`build_pure_catalog.py`、`match_sfx.py`：按各自许可检查上游动效更新、重建总库索引与音效语义检索；
@@ -24,10 +24,13 @@ bash ./一键安装到反重力AGY.command
 
 同时需要 Codex 的用户可在安装命令末尾加上 `--with-codex`。这会备份并更新 Codex 中同名的 `douyin-talking-head-edit` 和 `edit-handoff` 技能。只想手动安装单个 Skill 时，可复制整个 `skills/douyin-talking-head-edit` 目录，单独复制时不含 AGY 的启动钩子。
 
+默认安装到 AGY。Codex 安装后按当前客户端提供的 Skill 路径执行下列命令，常见路径为 `$HOME/.codex/skills/douyin-talking-head-edit`。安装程序不会覆盖个人全局规则。
+
 如需从终端创建工程，请把下方视频路径改成自己的文件，并为每条视频使用新的工程目录。
 
 ```bash
 SKILL="$HOME/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit"
+python3 "$SKILL/scripts/wufeng.py" read
 python3 "$SKILL/scripts/init_episode.py" --project-dir "$HOME/Movies/口播第一期" --video "$HOME/Movies/口播.mp4"
 ```
 
@@ -35,16 +38,16 @@ python3 "$SKILL/scripts/init_episode.py" --project-dir "$HOME/Movies/口播第�
 
 ### 试剪前核对主画面
 
-1. 把本人讲述标成 `A-roll`，截图、实拍或录屏标成 `B-roll`，解释关系的动效标成 `motion`。在真人背后加大字，主画面仍是本人。
-2. 新工程把原件与可上屏的副本分开。原件可放 `raw/broll/`，去掉头像、昵称、账号和二维码后的副本放 `remotion/public/broll/`。旧工程沿用已有工程目录。让 AGY 对照 [四镜示例](./skills/douyin-talking-head-edit/references/editing-example.md) 补全 `storyboard_manifest.json` 里的 `shots`，保留原时间线。
-3. 在工程目录运行分镜预检。通过后再写画面代码，试剪确认后再出全片。
+1. 听原声并确认封面、标题、发布文案和话题。把本人讲述标成 `A-roll`，截图、实拍或录屏标成 `B-roll`，解释关系的动效标成 `motion`。在真人背后加大字，主画面仍是本人。
+2. 新工程把原件与可上屏的副本分开。原件可放 `raw/broll/`，去掉头像、昵称、账号和二维码后的副本放 `remotion/public/broll/`。旧工程沿用已有工程目录。让 AGY 对照 [每镜六问与分镜示例](./skills/douyin-talking-head-edit/references/editing-example.md) 补全 `storyboard_manifest.json` 里的 `workflow`、`shots`、`stages` 和时间线，保留原时间线。
+3. 分镜确认后，在工程目录运行分镜预检。通过后再写画面代码，试剪确认后再出全片。
 
 ```bash
 SKILL="$HOME/.gemini/config/plugins/douyin-talking-head-edit/skills/douyin-talking-head-edit"
-python3 "$SKILL/scripts/verify_hard_gates.py" --manifest storyboard_manifest.json --shots-only
+python3 "$SKILL/scripts/wufeng.py" plan --episode "$PWD"
 ```
 
-预检核对分镜时段、画面用途、文件路径和媒体类型。素材是否与原话对应、是否脱敏、在手机上看不看得清，仍需对照原件和实际画面检查。交片时按 [完整检查命令](./skills/douyin-talking-head-edit/SKILL.md) 验收。
+预检核对分镜时段、画面用途、文件路径和媒体类型。素材是否与原话对应、是否脱敏、在手机上看不看得清，仍需对照原件和实际画面检查。样片与全片均按[制作顺序](./skills/douyin-talking-head-edit/references/local-rendering.md)执行 `source`，渲染后用 `inspect` 查看实际视频，再按[实片验收要求](./skills/douyin-talking-head-edit/references/talking-head-acceptance.md)执行 `finish`。旧视频可单独诊断，交片仍需核对完整材料和实际听审。
 
 有多个剪辑工程时，默认只读取当前工程及其上级剪辑工作区。可以用 `WUFENG_EDIT_ROOT` 指定工作区。若第 10 项提示规则不一致，先对照当前工作区与插件各自的 `AGENTS.md`，保留自己的改动，经确认再同步。
 

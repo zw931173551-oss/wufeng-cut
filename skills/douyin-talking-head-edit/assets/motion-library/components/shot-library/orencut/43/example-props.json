@@ -1,0 +1,22 @@
+{
+  "accent": "#226b78",
+  "feedKicker": "Today · New in the studio",
+  "feedTitle": "Motion notes",
+  "featuredKicker": "FEATURED PROJECT",
+  "featuredTitle": "Product launch",
+  "featuredMeta": "Camera · 2 styles · 1.2 s",
+  "feedItems": [
+    {
+      "title": "First cut",
+      "show": "Editorial",
+      "len": "4.0 s",
+      "prog": 0.65,
+      "art": 3
+    }
+  ],
+  "leftChipLabel": "Shot planner",
+  "rightChipLabel": "Export project",
+  "brandMarkImage": "shotcraft-43/logo-mark.svg",
+  "brandLabel": "Studio Notes",
+  "tagline": "From idea to frame."
+}

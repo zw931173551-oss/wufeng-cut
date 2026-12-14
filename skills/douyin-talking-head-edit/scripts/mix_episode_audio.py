@@ -41,13 +41,11 @@ def _default_sfx_base() -> Path:
 
 def resolve_bgm_file(raw_bgm: Optional[Path]) -> Path:
     bundled_bgm_dir = SKILL_DIR / "assets" / "motion-library" / "bgm"
-    local_king = Path.home() / "Desktop" / "剪辑工程" / "01-剪辑素材" / "04-音乐音效" / "The-King-Paperman.m4a"
     if raw_bgm is None or str(raw_bgm).strip() == "":
         for cand in (
             bundled_bgm_dir / "crisp_studio_108bpm.m4a",
-            bundled_bgm_dir / "The-King-Paperman.m4a",
-            local_king,
             bundled_bgm_dir / "silicon_flow_118bpm.m4a",
+            bundled_bgm_dir / "neon_pulse_128bpm.m4a",
         ):
             if cand.is_file():
                 return cand

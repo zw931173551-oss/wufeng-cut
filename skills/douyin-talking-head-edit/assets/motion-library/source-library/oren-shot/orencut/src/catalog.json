@@ -1,0 +1,1764 @@
+[
+  {
+    "id": "01",
+    "slot": "04",
+    "title": "斜向缩略图墙、标题逐字落下，标题移到左侧让出图表",
+    "group": "缩略图墙与选中卡移动",
+    "fps": 30,
+    "frames": 186,
+    "window": [
+      25,
+      211
+    ],
+    "portrait": false,
+    "seconds": 6.2,
+    "sources": [
+      {
+        "label": "斜向墙",
+        "file": "src/Wall.tsx",
+        "symbol": "LANES"
+      },
+      {
+        "label": "落字",
+        "file": "src/Prelude.tsx",
+        "symbol": "Headline"
+      },
+      {
+        "label": "标题移位与图表",
+        "file": "src/Prelude.tsx",
+        "symbol": "Analytics"
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "slot": "04",
+    "title": "双墙切入，右侧计数跟着长满",
+    "group": "缩略图墙与选中卡移动",
+    "fps": 30,
+    "frames": 84,
+    "window": [
+      4438,
+      4522
+    ],
+    "portrait": false,
+    "seconds": 2.8,
+    "sources": [
+      {
+        "label": "作品墙与计数",
+        "file": "src/full/c/voice.tsx",
+        "symbol": "TileWall"
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "slot": "05",
+    "title": "画面缩到右下，回到 3×3 卡墙",
+    "group": "缩略图墙与选中卡移动",
+    "fps": 30,
+    "frames": 83,
+    "window": [
+      3706,
+      3789
+    ],
+    "portrait": false,
+    "seconds": 2.7666666666666666,
+    "sources": [
+      {
+        "label": "卡墙收束",
+        "file": "src/front.tsx",
+        "symbol": "Closing"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "slot": "10",
+    "title": "倒序快闪后落成宽首卡＋3×3，首卡接入正片",
+    "group": "缩略图墙与选中卡移动",
+    "fps": 30,
+    "frames": 278,
+    "window": [
+      0,
+      278
+    ],
+    "portrait": true,
+    "seconds": 9.266666666666667,
+    "sources": [
+      {
+        "label": "Flash",
+        "file": "src/ranking.tsx",
+        "symbol": "Flash"
+      },
+      {
+        "label": "Board",
+        "file": "src/ranking.tsx",
+        "symbol": "Board"
+      },
+      {
+        "label": "RankIntro",
+        "file": "src/ranking.tsx",
+        "symbol": "RankIntro"
+      }
+    ]
+  },
+  {
+    "id": "23",
+    "slot": "01",
+    "title": "斜向缩略图墙分排滑动，标题逐字落下",
+    "group": "缩略图墙与选中卡移动",
+    "fps": 30,
+    "frames": 284,
+    "window": [
+      0,
+      284
+    ],
+    "portrait": false,
+    "seconds": 9.466666666666667,
+    "sources": [
+      {
+        "label": "背景墙",
+        "file": "src/Intro.tsx",
+        "symbol": "FilmWall"
+      },
+      {
+        "label": "开场标题与滚数",
+        "file": "src/Intro.tsx",
+        "symbol": "Opening"
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "slot": "04",
+    "title": "黑栏推进、紫色大章节号落下、白页标题揭示",
+    "group": "章节落版与双行大字",
+    "fps": 30,
+    "frames": 59,
+    "window": [
+      857,
+      916
+    ],
+    "portrait": false,
+    "seconds": 1.9666666666666666,
+    "sources": [
+      {
+        "label": "AccountChapter",
+        "file": "src/Cost.tsx",
+        "symbol": "AccountChapter"
+      },
+      {
+        "label": "续到正文",
+        "file": "src/full/a/accounts.tsx",
+        "symbol": "AChapter"
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "slot": "08",
+    "title": "片尾金字提问，CTA 定格后退光",
+    "group": "章节落版与双行大字",
+    "fps": 30,
+    "frames": 218,
+    "window": [
+      7565,
+      7783
+    ],
+    "portrait": false,
+    "seconds": 7.266666666666667,
+    "sources": [
+      {
+        "label": "片尾布局",
+        "file": "src/late.tsx",
+        "symbol": "Late"
+      },
+      {
+        "label": "全局字幕与叠层",
+        "file": "src/visual.tsx",
+        "symbol": "VisualScene"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "slot": "09",
+    "title": "白字先出，金字再出，交给片尾问答",
+    "group": "章节落版与双行大字",
+    "fps": 30,
+    "frames": 90,
+    "window": [
+      14399,
+      14489
+    ],
+    "portrait": false,
+    "seconds": 3.0,
+    "sources": [
+      {
+        "label": "宣言双行字",
+        "file": "src/feature.tsx",
+        "symbol": "Feature"
+      }
+    ]
+  },
+  {
+    "id": "24",
+    "slot": "02",
+    "title": "白底黑胶囊上移，双卡入场后翻面",
+    "group": "章节落版与双行大字",
+    "fps": 30,
+    "frames": 163,
+    "window": [
+      708,
+      871
+    ],
+    "portrait": false,
+    "seconds": 5.433333333333334,
+    "sources": [
+      {
+        "label": "胶囊与双卡",
+        "file": "src/early.tsx",
+        "symbol": "Fault"
+      }
+    ]
+  },
+  {
+    "id": "25",
+    "slot": "02",
+    "title": "判断大字分拍切换，划线让出紫色结论",
+    "group": "章节落版与双行大字",
+    "fps": 30,
+    "frames": 145,
+    "window": [
+      4715,
+      4860
+    ],
+    "portrait": false,
+    "seconds": 4.833333333333333,
+    "sources": [
+      {
+        "label": "大字和结论",
+        "file": "src/late.tsx",
+        "symbol": "Judgment"
+      }
+    ]
+  },
+  {
+    "id": "30",
+    "slot": "07",
+    "title": "黑金 Skill 名牌，六枚工序标签逐项点亮",
+    "group": "章节落版与双行大字",
+    "fps": 30,
+    "frames": 159,
+    "window": [
+      1417,
+      1576
+    ],
+    "portrait": false,
+    "seconds": 5.3,
+    "sources": [
+      {
+        "label": "斜体渐变与工序标签",
+        "file": "src/early.tsx",
+        "symbol": "Skill"
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "slot": "02",
+    "title": "暗底画板与时间轴大数字快速滚动",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 54,
+    "window": [
+      0,
+      54
+    ],
+    "portrait": false,
+    "seconds": 1.8,
+    "sources": [
+      {
+        "label": "开场舞台与滚数",
+        "file": "src/early.tsx",
+        "symbol": "Opening"
+      },
+      {
+        "label": "数值表",
+        "file": "src/graphics.tsx",
+        "symbol": "playValues"
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "slot": "04",
+    "title": "金额滚数与三段轨道依次填满",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 212,
+    "window": [
+      3370,
+      3582
+    ],
+    "portrait": false,
+    "seconds": 7.066666666666666,
+    "sources": [
+      {
+        "label": "金额轨道",
+        "file": "src/full/b/Amount.tsx",
+        "symbol": "CostTimelineB"
+      },
+      {
+        "label": "金额舞台",
+        "file": "src/full/b/Amount.tsx",
+        "symbol": "AmountB"
+      },
+      {
+        "label": "金额时钟",
+        "file": "src/full/b/timing.ts",
+        "symbol": "tenMinuteCents"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "slot": "04",
+    "title": "账单滚入、左移，右侧接结论",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 280,
+    "window": [
+      4960,
+      5240
+    ],
+    "portrait": false,
+    "seconds": 9.333333333333334,
+    "sources": [
+      {
+        "label": "账单动效",
+        "file": "src/full/c/settlement.tsx",
+        "symbol": "Receipt"
+      },
+      {
+        "label": "场景接续",
+        "file": "src/full/c/settlement.tsx",
+        "symbol": "Conclusion"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "slot": "05",
+    "title": "紫色进度环随右侧数字滚动",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 154,
+    "window": [
+      826,
+      980
+    ],
+    "portrait": false,
+    "seconds": 5.133333333333334,
+    "sources": [
+      {
+        "label": "进度环与数值",
+        "file": "src/front.tsx",
+        "symbol": "Ring"
+      },
+      {
+        "label": "右侧放置",
+        "file": "src/front.tsx",
+        "symbol": "Robots"
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "slot": "05",
+    "title": "先出黑色基准条，再出紫色对照条和旁注",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 126,
+    "window": [
+      1418,
+      1544
+    ],
+    "portrait": false,
+    "seconds": 4.2,
+    "sources": [
+      {
+        "label": "成本对照条",
+        "file": "src/middle.tsx",
+        "symbol": "Cost"
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "slot": "07",
+    "title": "左折线逐段绘制，右侧四条价格依次点亮",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 502,
+    "window": [
+      6764,
+      7266
+    ],
+    "portrait": false,
+    "seconds": 16.733333333333334,
+    "sources": [
+      {
+        "label": "PriceChart",
+        "file": "src/late.tsx",
+        "symbol": "PriceChart"
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "slot": "08",
+    "title": "黑金面板内蓝红双横条先后伸长",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 209,
+    "window": [
+      361,
+      570
+    ],
+    "portrait": false,
+    "seconds": 6.966666666666667,
+    "sources": [
+      {
+        "label": "财务双条",
+        "file": "src/early.tsx",
+        "symbol": "Early"
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "slot": "08",
+    "title": "七柱横排，末柱跳升、滚数并亮金签",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 129,
+    "window": [
+      3805,
+      3934
+    ],
+    "portrait": false,
+    "seconds": 4.3,
+    "sources": [
+      {
+        "label": "单柱聚焦",
+        "file": "src/loss-charts.tsx",
+        "symbol": "QuarterlyLoss"
+      },
+      {
+        "label": "数值关键帧",
+        "file": "src/finance.ts",
+        "symbol": "quarterlyLossMillions"
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "slot": "09",
+    "title": "蓝金横条榜，榜首单独增长和滚数",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 241,
+    "window": [
+      10891,
+      11132
+    ],
+    "portrait": false,
+    "seconds": 8.033333333333333,
+    "sources": [
+      {
+        "label": "横条榜",
+        "file": "src/graphs.tsx",
+        "symbol": "survey"
+      },
+      {
+        "label": "榜首数值",
+        "file": "src/graphs.tsx",
+        "symbol": "Bars"
+      }
+    ]
+  },
+  {
+    "id": "27",
+    "slot": "03",
+    "title": "竖屏蓝白斜体大数字滚到 1000，黄签补入",
+    "group": "滚数、环形进度与图表",
+    "fps": 60,
+    "frames": 107,
+    "window": [
+      346,
+      453
+    ],
+    "portrait": true,
+    "seconds": 1.7833333333333334,
+    "sources": [
+      {
+        "label": "滚数场景",
+        "file": "src/Charts.tsx",
+        "symbol": "FundingHook"
+      },
+      {
+        "label": "蓝白数字",
+        "file": "src/Charts.tsx",
+        "symbol": "OpeningAmount"
+      }
+    ]
+  },
+  {
+    "id": "31",
+    "slot": "07",
+    "title": "奶金额三列独立翻滚，美元单位后入场",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 111,
+    "window": [
+      1576,
+      1687
+    ],
+    "portrait": false,
+    "seconds": 3.7,
+    "sources": [
+      {
+        "label": "金额卡和单位",
+        "file": "src/early.tsx",
+        "symbol": "LaunchReel"
+      },
+      {
+        "label": "独立数字轮",
+        "file": "src/early.tsx",
+        "symbol": "RevenueWheels"
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "slot": "05",
+    "title": "全屏素材缩成左窗，右侧浮层入场，两层一起下移",
+    "group": "素材缩窗、文件聚焦与空间定位",
+    "fps": 30,
+    "frames": 68,
+    "window": [
+      398,
+      466
+    ],
+    "portrait": false,
+    "seconds": 2.2666666666666666,
+    "sources": [
+      {
+        "label": "缩窗与信息卡",
+        "file": "src/front.tsx",
+        "symbol": "Genie"
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "slot": "08",
+    "title": "模糊文件渐清、黄色横框扫出证据",
+    "group": "素材缩窗、文件聚焦与空间定位",
+    "fps": 30,
+    "frames": 104,
+    "window": [
+      257,
+      361
+    ],
+    "portrait": false,
+    "seconds": 3.466666666666667,
+    "sources": [
+      {
+        "label": "文件聚焦",
+        "file": "src/early.tsx",
+        "symbol": "Early"
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "slot": "09",
+    "title": "地图固定，楼层与 L3 金签逐层定位",
+    "group": "素材缩窗、文件聚焦与空间定位",
+    "fps": 30,
+    "frames": 194,
+    "window": [
+      1557,
+      1751
+    ],
+    "portrait": false,
+    "seconds": 6.466666666666667,
+    "sources": [
+      {
+        "label": "地图视角",
+        "file": "src/map.tsx",
+        "symbol": "MapScene"
+      },
+      {
+        "label": "楼层标签",
+        "file": "src/map.tsx",
+        "symbol": "FloorMarker"
+      }
+    ]
+  },
+  {
+    "id": "26",
+    "slot": "03",
+    "title": "竖屏画面固定，红色新闻条贴边揭示",
+    "group": "素材缩窗、文件聚焦与空间定位",
+    "fps": 60,
+    "frames": 57,
+    "window": [
+      24,
+      81
+    ],
+    "portrait": true,
+    "seconds": 0.95,
+    "sources": [
+      {
+        "label": "红色信息条",
+        "file": "src/Charts.tsx",
+        "symbol": "OpeningBanStrip"
+      },
+      {
+        "label": "场景路由",
+        "file": "src/Stage.tsx",
+        "symbol": "Support"
+      }
+    ]
+  },
+  {
+    "id": "32",
+    "slot": "09",
+    "title": "标签矩阵散开，中央问号渐显",
+    "group": "素材缩窗、文件聚焦与空间定位",
+    "fps": 30,
+    "frames": 112,
+    "window": [
+      0,
+      112
+    ],
+    "portrait": false,
+    "seconds": 3.7333333333333334,
+    "sources": [
+      {
+        "label": "标签与问号",
+        "file": "src/feature.tsx",
+        "symbol": "Opener"
+      }
+    ]
+  },
+  {
+    "id": "33",
+    "slot": "09",
+    "title": "工具地图镜头拉远，一楼随讲解点亮",
+    "group": "素材缩窗、文件聚焦与空间定位",
+    "fps": 30,
+    "frames": 128,
+    "window": [
+      1747,
+      1875
+    ],
+    "portrait": false,
+    "seconds": 4.266666666666667,
+    "sources": [
+      {
+        "label": "地图镜头与高亮",
+        "file": "src/map.tsx",
+        "symbol": "MapScene"
+      },
+      {
+        "label": "楼层指示",
+        "file": "src/map.tsx",
+        "symbol": "FloorMarker"
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "slot": "04",
+    "title": "四行受众先列出，单行贴边，示例随焦点换",
+    "group": "列表、引文与投票逐项揭示",
+    "fps": 30,
+    "frames": 245,
+    "window": [
+      7180,
+      7425
+    ],
+    "portrait": false,
+    "seconds": 8.166666666666666,
+    "sources": [
+      {
+        "label": "受众列表",
+        "file": "src/full/SegmentE.tsx",
+        "symbol": "audience"
+      },
+      {
+        "label": "选中行与示例",
+        "file": "src/full/SegmentE.tsx",
+        "symbol": "AudiencePanel"
+      }
+    ]
+  },
+  {
+    "id": "21",
+    "slot": "08",
+    "title": "黑金引文板先入，两行引文按拍揭示",
+    "group": "列表、引文与投票逐项揭示",
+    "fps": 30,
+    "frames": 130,
+    "window": [
+      3934,
+      4064
+    ],
+    "portrait": false,
+    "seconds": 4.333333333333333,
+    "sources": [
+      {
+        "label": "引文板",
+        "file": "src/middle.tsx",
+        "symbol": "Quote"
+      },
+      {
+        "label": "全局叠层",
+        "file": "src/visual.tsx",
+        "symbol": "VisualScene"
+      }
+    ]
+  },
+  {
+    "id": "22",
+    "slot": "10",
+    "title": "十张投票卡交错滑入两列五行",
+    "group": "列表、引文与投票逐项揭示",
+    "fps": 30,
+    "frames": 75,
+    "window": [
+      6017,
+      6092
+    ],
+    "portrait": true,
+    "seconds": 2.5,
+    "sources": [
+      {
+        "label": "Poll",
+        "file": "src/ranking.tsx",
+        "symbol": "Poll"
+      }
+    ]
+  },
+  {
+    "id": "28",
+    "slot": "06",
+    "title": "竖屏双数字滚动，六格角色卡依次亮起",
+    "group": "列表、引文与投票逐项揭示",
+    "fps": 30,
+    "frames": 99,
+    "window": [
+      1194,
+      1293
+    ],
+    "portrait": true,
+    "seconds": 3.3,
+    "sources": [
+      {
+        "label": "角色列表",
+        "file": "src/early.tsx",
+        "symbol": "GameRoles"
+      }
+    ]
+  },
+  {
+    "id": "29",
+    "slot": "06",
+    "title": "竖屏流程卡依次打勾，红章落下",
+    "group": "列表、引文与投票逐项揭示",
+    "fps": 30,
+    "frames": 87,
+    "window": [
+      6674,
+      6761
+    ],
+    "portrait": true,
+    "seconds": 2.9,
+    "sources": [
+      {
+        "label": "流程与盖章",
+        "file": "src/bookends.tsx",
+        "symbol": "Credits"
+      }
+    ]
+  },
+  {
+    "id": "34",
+    "slot": "34",
+    "title": "数据墙扫入 · 章卡放大回口播",
+    "group": "缩略图墙与选中卡移动",
+    "fps": 30,
+    "frames": 102,
+    "window": [
+      0,
+      102
+    ],
+    "portrait": false,
+    "seconds": 3.4,
+    "localOnly": true,
+    "sources": [
+      {
+        "label": "透视数据墙、橙色章卡与推近回口播",
+        "file": "src/scenes/34/ChartWall.tsx",
+        "symbol": "ChartWallTransition"
+      }
+    ],
+    "previewWidth": 1920,
+    "previewHeight": 1080,
+    "sourceFormat": "remotion-project"
+  },
+  {
+    "id": "35",
+    "slot": "35",
+    "title": "金色卡片计时翻牌，20 张图表收成四组",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 202,
+    "window": [
+      0,
+      202
+    ],
+    "portrait": false,
+    "seconds": 6.733333333333333,
+    "localOnly": true,
+    "sourceFormat": "remotion-react",
+    "previewWidth": 1920,
+    "previewHeight": 1080,
+    "sources": [
+      {
+        "label": "金色卡片计时环、翻牌与归组",
+        "file": "src/scenes/35/ChartCards.tsx",
+        "symbol": "ChartCards"
+      },
+      {
+        "label": "20 张图表 SVG",
+        "file": "src/scenes/35/ChartArt.tsx",
+        "symbol": "DEFAULT_CHART_ART"
+      }
+    ],
+    "keywords": [
+      "计时环",
+      "发牌",
+      "20张图表",
+      "四组",
+      "一页枝鸥",
+      "51秒"
+    ]
+  },
+  {
+    "id": "37",
+    "slot": "37",
+    "title": "视觉素材图鉴｜开场（原片素材版）",
+    "group": "缩略图墙与选中卡移动",
+    "fps": 30,
+    "frames": 191,
+    "window": [
+      139,
+      330
+    ],
+    "portrait": false,
+    "seconds": 6.366666666666666,
+    "localOnly": true,
+    "previewWidth": 1920,
+    "previewHeight": 1080,
+    "sourceFormat": "remotion-project",
+    "sources": [
+      {
+        "label": "六段原片素材、交接遮罩与字幕",
+        "file": "src/scenes/37/VisualReference.tsx",
+        "symbol": "VisualReference"
+      }
+    ],
+    "keywords": [
+      "视觉素材图鉴",
+      "风格库",
+      "白模",
+      "环形图鉴",
+      "文件卡",
+      "横向甩镜",
+      "原片素材版",
+      "4.633–11秒"
+    ]
+  },
+  {
+    "id": "36",
+    "slot": "36",
+    "title": "黑金数据图 · 走势微图、子弹目标图、哑铃差距图",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 390,
+    "window": [
+      0,
+      390
+    ],
+    "portrait": false,
+    "seconds": 13,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1920,
+    "previewHeight": 1080,
+    "sources": [
+      {
+        "label": "三图滑入切换、参照物侧栏与顶栏",
+        "file": "src/scenes/36/ChartSuite.tsx",
+        "symbol": "ChartSuite"
+      },
+      {
+        "label": "走势微图、目标线放大、哑铃差距 SVG",
+        "file": "src/scenes/36/chart-art.mjs",
+        "symbol": "dataChartScene"
+      }
+    ],
+    "keywords": [
+      "一页枝鸥",
+      "黑金",
+      "数据图",
+      "走势微图",
+      "子弹目标图",
+      "哑铃差距图",
+      "KPI",
+      "差额",
+      "1:07–1:20"
+    ]
+  },
+  {
+    "id": "38",
+    "slot": "38",
+    "title": "环形卡片画廊",
+    "group": "缩略图墙与选中卡移动",
+    "fps": 30,
+    "frames": 168,
+    "window": [
+      0,
+      168
+    ],
+    "portrait": false,
+    "seconds": 5.6,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "slug": "carousel-3d",
+    "styleKey": "carousel-3d",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+      "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/carousel-3d.mp4?v=1790980736784",
+      "galleryIndexRevision": "bdd94be16d60fa8f",
+      "slug": "carousel-3d",
+      "styleKey": "carousel-3d",
+      "source": "demos/ui-entrance/carousel-3d/Carousel3D.tsx",
+      "recipe": "references/shots/ui-entrance/carousel-3d.md",
+      "license": "Apache-2.0",
+      "upstreamFilesSha256": {
+        "demos/ui-entrance/carousel-3d/Carousel3D.tsx": "668d302c60605cc156537635c2fb481a2006bf0b5877511324a25410220fc9d4",
+        "references/shots/ui-entrance/carousel-3d.md": "b4d7033263bc670718df2c72127c5cab57c75aab2e3a9d80255b6e743cd05258",
+        "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+        "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+        "demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+        "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842"
+      }
+    },
+    "sources": [
+      {
+        "label": "carousel-3d",
+        "file": "src/scenes/38/Carousel3D.tsx",
+        "symbol": "Carousel3D"
+      }
+    ],
+    "keywords": [
+      "carousel-3d",
+      "carousel-3d",
+      "Shotcraft",
+      "ui-entrance",
+      "环形卡片画廊"
+    ],
+    "heroFrame": 42,
+    "note": "固定机位下八张双面卡绕 Y 轴循环；可改卡面、字幕和主题。"
+  },
+  {
+    "id": "39",
+    "slot": "39",
+    "title": "加速发牌飞入",
+    "group": "缩略图墙与选中卡移动",
+    "fps": 30,
+    "frames": 150,
+    "window": [
+      0,
+      150
+    ],
+    "portrait": false,
+    "seconds": 5.0,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "slug": "deck-deal-flyin",
+    "styleKey": "deck-deal-flyin",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+      "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/deck-deal-flyin.mp4?v=1790980736797",
+      "galleryIndexRevision": "bdd94be16d60fa8f",
+      "slug": "deck-deal-flyin",
+      "styleKey": "deck-deal-flyin",
+      "source": "demos/ui-entrance/deck-deal-flyin/DeckDealFlyin.tsx",
+      "recipe": "references/shots/ui-entrance/deck-deal-flyin.md",
+      "license": "Apache-2.0",
+      "upstreamFilesSha256": {
+        "demos/ui-entrance/deck-deal-flyin/DeckDealFlyin.tsx": "c41d55b9287d6dc268540b535e495cf1857f0db220de69165fc6de9b0410cd04",
+        "references/shots/ui-entrance/deck-deal-flyin.md": "7f72c46cf51c896a36014acdf63e13fca3b03f6380a69ecf2cd3b1aaae7e1459",
+        "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+        "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+        "demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+        "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+        "demos/_textures/live-layout.json": "dd99140e7806f0de58c91f98a4a5c2ef0b3e793817b46529e4f9e23b57186869",
+        "demos/_textures/card1.png": "91e5ff3d3a786eea1ac42f2cb3c6083fae6c3ddf214b80dfa9a7e70d250948f9",
+        "demos/_textures/card2.png": "ea6f1bc6b774bbd81be54ea63d8c15a0025f47adfeeedd8529b002832ff70e49",
+        "demos/_textures/card3.png": "e8e7331f7b7aaf592f4db54eb28d248ba17cd12fbfa237cd3a959b13b0da92fd",
+        "demos/_textures/card4.png": "26dff0fc4e4efe529c4002ef9703b827ba9d9a00d05cbcc9136bc88d385134ad",
+        "demos/_textures/card5.png": "7e548f79350cbc9a8a4f53db550401bacd85b2221112d175378bf46c5090feb1",
+        "demos/_textures/card6.png": "c7718be0c1238cd6b66d704e76cf403d92e11182faa6a56901b221066ed4c081",
+        "demos/_textures/card7.png": "a0820ad18551c1503a9c4bfb75c74b65381ba428e085b288856cd418f605a233",
+        "demos/_textures/card8.png": "fcec883f6fb03ff2313d91f7b647af20fa59451580af387a34d0a1f5088d1b45",
+        "demos/_textures/card9.png": "bb508ce0058265fa7175cffe512c10e371121b4548eebdb69ba6ab2b83d6c613",
+        "demos/_textures/card10.png": "615736608714f4d4162fa2bd1abd557252c933bec5d32ca0975079bdac593f63",
+        "demos/_textures/projects-empty.png": "41fcbff82eb394879a3f2483808b619d9530f05e33dbbb2bedc5d9e3ff3fe4c6"
+      }
+    },
+    "sources": [
+      {
+        "label": "deck-deal-flyin",
+        "file": "src/scenes/39/DeckDealFlyin.tsx",
+        "symbol": "DeckDealFlyin"
+      }
+    ],
+    "keywords": [
+      "deck-deal-flyin",
+      "deck-deal-flyin",
+      "Shotcraft",
+      "ui-entrance",
+      "加速发牌飞入"
+    ],
+    "heroFrame": 145,
+    "note": "从牌堆特写到 26 张卡硬加速飞入网格；可换板面、卡图和收尾文案。"
+  },
+  {
+    "id": "40",
+    "slot": "40",
+    "title": "三层视差滑轨",
+    "group": "素材缩窗、文件聚焦与空间定位",
+    "fps": 30,
+    "frames": 165,
+    "window": [
+      0,
+      165
+    ],
+    "portrait": false,
+    "seconds": 5.5,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "slug": "depth-layer-moves",
+    "styleKey": "multiplane",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+      "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/multiplane.mp4?v=1790980736798",
+      "galleryIndexRevision": "bdd94be16d60fa8f",
+      "slug": "depth-layer-moves",
+      "styleKey": "multiplane",
+      "source": "demos/camera/depth-layer-moves/MultiplaneReal.tsx",
+      "recipe": "references/shots/camera/depth-layer-moves.md",
+      "license": "Apache-2.0",
+      "upstreamFilesSha256": {
+        "demos/camera/depth-layer-moves/MultiplaneReal.tsx": "e8e37c70be5ff62eaba0000b82886b7c0411a47d9a9fbb8c94e7fee5278017b3",
+        "references/shots/camera/depth-layer-moves.md": "80131fdf2b562c3ee38a9a2eb24dbbf66ccce7a5e4a4a0fc1ae8c3af55807fd7",
+        "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+        "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+        "demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+        "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+        "demos/_textures/live-layout.json": "dd99140e7806f0de58c91f98a4a5c2ef0b3e793817b46529e4f9e23b57186869",
+        "demos/_textures/card1.png": "91e5ff3d3a786eea1ac42f2cb3c6083fae6c3ddf214b80dfa9a7e70d250948f9",
+        "demos/_textures/card2.png": "ea6f1bc6b774bbd81be54ea63d8c15a0025f47adfeeedd8529b002832ff70e49",
+        "demos/_textures/card3.png": "e8e7331f7b7aaf592f4db54eb28d248ba17cd12fbfa237cd3a959b13b0da92fd",
+        "demos/_textures/card4.png": "26dff0fc4e4efe529c4002ef9703b827ba9d9a00d05cbcc9136bc88d385134ad",
+        "demos/_textures/card5.png": "7e548f79350cbc9a8a4f53db550401bacd85b2221112d175378bf46c5090feb1",
+        "demos/_textures/card6.png": "c7718be0c1238cd6b66d704e76cf403d92e11182faa6a56901b221066ed4c081",
+        "demos/_textures/card7.png": "a0820ad18551c1503a9c4bfb75c74b65381ba428e085b288856cd418f605a233",
+        "demos/_textures/card8.png": "fcec883f6fb03ff2313d91f7b647af20fa59451580af387a34d0a1f5088d1b45",
+        "demos/_textures/card9.png": "bb508ce0058265fa7175cffe512c10e371121b4548eebdb69ba6ab2b83d6c613",
+        "demos/_textures/card10.png": "615736608714f4d4162fa2bd1abd557252c933bec5d32ca0975079bdac593f63",
+        "demos/_textures/projects-full.png": "685466cebc1f2c08076e975c72003abda096c0bd0cd7b8880baba22e227f7d3d",
+        "demos/_textures/card4-hires.png": "2d31a711702e7c4a4aea939717338141dbc81c490facea9691705f003e904b26"
+      }
+    },
+    "sources": [
+      {
+        "label": "depth-layer-moves · multiplane",
+        "file": "src/scenes/40/MultiplaneReal.tsx",
+        "symbol": "MultiplaneReal"
+      }
+    ],
+    "keywords": [
+      "depth-layer-moves",
+      "multiplane",
+      "Shotcraft",
+      "camera",
+      "三层视差滑轨"
+    ],
+    "heroFrame": 160,
+    "note": "三层不同速度的横移，末段卡片抬升；可换远景、中景卡图、近景标签和主题。"
+  },
+  {
+    "id": "41",
+    "slot": "41",
+    "title": "贴面巡游与文字落位",
+    "group": "列表、引文与投票逐项揭示",
+    "fps": 30,
+    "frames": 150,
+    "window": [
+      0,
+      150
+    ],
+    "portrait": false,
+    "seconds": 5.0,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "slug": "graze-face-tour",
+    "styleKey": "graze-face-tour",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+      "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/graze-face-tour.mp4?v=1790980736816",
+      "galleryIndexRevision": "bdd94be16d60fa8f",
+      "slug": "graze-face-tour",
+      "styleKey": "graze-face-tour",
+      "source": "demos/camera/graze-face-tour/GrazeFaceTour.tsx",
+      "recipe": "references/shots/camera/graze-face-tour.md",
+      "license": "Apache-2.0",
+      "upstreamFilesSha256": {
+        "demos/camera/graze-face-tour/GrazeFaceTour.tsx": "9b2848f27d04f8609fffa6fb9a19103feb3e53409399a7c5d32cb959f8a11cfd",
+        "references/shots/camera/graze-face-tour.md": "09f920f517d9a0a24fc618104116efa007f9bfbca38e475394fd4169c03bdae2",
+        "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+        "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+        "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842"
+      }
+    },
+    "sources": [
+      {
+        "label": "graze-face-tour",
+        "file": "src/scenes/41/GrazeFaceTour.tsx",
+        "symbol": "GrazeFaceTour"
+      }
+    ],
+    "keywords": [
+      "graze-face-tour",
+      "graze-face-tour",
+      "Shotcraft",
+      "camera",
+      "贴面巡游与文字落位"
+    ],
+    "heroFrame": 72,
+    "note": "三段贴着界面巡游，文字错峰落下及同形软影；可改树、标签页、任务与强调色。"
+  },
+  {
+    "id": "42",
+    "slot": "42",
+    "title": "印刷质感转场 · 墨渗揭示",
+    "group": "纸墨质感与转场",
+    "fps": 30,
+    "frames": 130,
+    "window": [
+      0,
+      130
+    ],
+    "portrait": false,
+    "seconds": 4.333333333333333,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "slug": "print-texture-transitions",
+    "styleKey": "ink-bleed-reveal",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+      "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/ink-bleed-reveal.mp4?v=1790980736849",
+      "galleryIndexRevision": "bdd94be16d60fa8f",
+      "slug": "print-texture-transitions",
+      "styleKey": "ink-bleed-reveal",
+      "source": "demos/transition/print-texture-transitions/InkBleedReveal.tsx",
+      "recipe": "references/shots/transition/print-texture-transitions.md",
+      "license": "Apache-2.0",
+      "upstreamFilesSha256": {
+        "demos/transition/print-texture-transitions/InkBleedReveal.tsx": "dcf6ef855d5fe655fdf2649e25ed33053ec7076d8078c3afc08caab921724be1",
+        "references/shots/transition/print-texture-transitions.md": "c50eda507367e44539dc6580debc6956e0b56bfa3bb9b8586a306381e4f666fe",
+        "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+        "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+        "demos/_fixtures/Fixtures.tsx": "e35c3ca4acaa29f745d46661d6e65fee7159eae32a3481649811c9e09317ce87",
+        "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842"
+      }
+    },
+    "sources": [
+      {
+        "label": "print-texture-transitions · ink-bleed-reveal",
+        "file": "src/scenes/42/InkBleedReveal.tsx",
+        "symbol": "InkBleedReveal"
+      }
+    ],
+    "keywords": [
+      "print-texture-transitions",
+      "ink-bleed-reveal",
+      "Shotcraft",
+      "transition",
+      "印刷质感转场 · 墨渗揭示"
+    ],
+    "heroFrame": 55,
+    "note": "落墨、湿晕、双墨边与摘罩；可独立替换前后画面。"
+  },
+  {
+    "id": "43",
+    "slot": "43",
+    "title": "同心波纹手机与浮动标签",
+    "group": "素材缩窗、文件聚焦与空间定位",
+    "fps": 30,
+    "frames": 168,
+    "window": [
+      0,
+      168
+    ],
+    "portrait": false,
+    "seconds": 5.6,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "slug": "radial-ripple-phone-chips",
+    "styleKey": "radial-ripple-phone-chips",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+      "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/radial-ripple-phone-chips.mp4?v=1790980736852",
+      "galleryIndexRevision": "bdd94be16d60fa8f",
+      "slug": "radial-ripple-phone-chips",
+      "styleKey": "radial-ripple-phone-chips",
+      "source": "demos/effects/radial-ripple-phone-chips/RadialRipplePhoneChips.tsx",
+      "recipe": "references/shots/effects/radial-ripple-phone-chips.md",
+      "license": "Apache-2.0",
+      "upstreamFilesSha256": {
+        "demos/effects/radial-ripple-phone-chips/RadialRipplePhoneChips.tsx": "164094a21b3d59fe24ce8828138528095107b8eb865d2dbc7f8595c684134074",
+        "references/shots/effects/radial-ripple-phone-chips.md": "4b54d28e434468d90a5b2b33e9a29a45dc112753374fe2cdf2b644f2070742dc",
+        "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+        "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+        "demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+        "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+        "assets/brand/logo-mark.svg": "381d532f009dd2c381287f7c74809fb96ad8cb39ca51cb03fb6a7120f71ef8b5"
+      }
+    },
+    "sources": [
+      {
+        "label": "radial-ripple-phone-chips",
+        "file": "src/scenes/43/RadialRipplePhoneChips.tsx",
+        "symbol": "RadialRipplePhoneChips"
+      }
+    ],
+    "keywords": [
+      "radial-ripple-phone-chips",
+      "radial-ripple-phone-chips",
+      "Shotcraft",
+      "effects",
+      "同心波纹手机与浮动标签"
+    ],
+    "heroFrame": 137,
+    "note": "四层沙色圆盘错相呼吸，手机内长屏匀速滚动，两侧标签先后弹入；可改内容、封面、标签和品牌。"
+  },
+  {
+    "id": "44",
+    "slot": "44",
+    "title": "列表行坠落嵌入",
+    "group": "列表、引文与投票逐项揭示",
+    "fps": 30,
+    "frames": 68,
+    "window": [
+      0,
+      68
+    ],
+    "portrait": false,
+    "seconds": 2.2666666666666666,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "slug": "row-embed",
+    "styleKey": "row-embed",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+      "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/row-embed.mp4?v=1790980736857",
+      "galleryIndexRevision": "bdd94be16d60fa8f",
+      "slug": "row-embed",
+      "styleKey": "row-embed",
+      "source": "demos/ui-entrance/row-embed/RowEmbed.tsx",
+      "recipe": "references/shots/ui-entrance/row-embed.md",
+      "license": "Apache-2.0",
+      "upstreamFilesSha256": {
+        "demos/ui-entrance/row-embed/RowEmbed.tsx": "b2ba109f25afede1ffc98f507ad97cd3ef2180ea8a5532b1c860a393e5985b2a",
+        "references/shots/ui-entrance/row-embed.md": "fea67fd6cb7954c7ba0f38a5b040ca288c7681383e0210c900b3f66f791bb6b7",
+        "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+        "demos/_fixtures/PageCam2D.tsx": "36b3b90680df7e99f0ced02f135181d7037f74c33a4f425cc01f7a110d20f69a",
+        "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+        "demos/_textures/live-layout.json": "dd99140e7806f0de58c91f98a4a5c2ef0b3e793817b46529e4f9e23b57186869",
+        "demos/_textures/detail-full.png": "e724db69c405d68a57c8649c102e297969c9fecad233b0896c9c18a13eadd0a5"
+      }
+    },
+    "sources": [
+      {
+        "label": "row-embed",
+        "file": "src/scenes/44/RowEmbed.tsx",
+        "symbol": "RowEmbed"
+      }
+    ],
+    "keywords": [
+      "row-embed",
+      "row-embed",
+      "Shotcraft",
+      "ui-entrance",
+      "列表行坠落嵌入"
+    ],
+    "heroFrame": 53,
+    "note": "真实截图裁出的五行逐条下落、俯仰收平，扣入虚线槽位时底边闪亮；可换页面、槽位和亮缝。"
+  },
+  {
+    "id": "45",
+    "slot": "45",
+    "title": "玻璃胶囊听写",
+    "group": "光标、打字与输入反馈",
+    "fps": 30,
+    "frames": 100,
+    "window": [
+      0,
+      100
+    ],
+    "portrait": false,
+    "seconds": 3.3333333333333335,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "slug": "glass-pill-dictation-typing",
+    "styleKey": "glass-pill-dictation-typing",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+      "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/glass-pill-dictation-typing.mp4?v=1790980736808",
+      "galleryIndexRevision": "bdd94be16d60fa8f",
+      "slug": "glass-pill-dictation-typing",
+      "styleKey": "glass-pill-dictation-typing",
+      "source": "demos/interaction/glass-pill-dictation-typing/GlassPillDictationTyping.tsx",
+      "recipe": "references/shots/interaction/glass-pill-dictation-typing.md",
+      "license": "Apache-2.0",
+      "upstreamFilesSha256": {
+        "demos/interaction/glass-pill-dictation-typing/GlassPillDictationTyping.tsx": "37a206635fb32c89f62123ad7fd42b543a0f005f7aed0d477026fbe8852ef2b6",
+        "references/shots/interaction/glass-pill-dictation-typing.md": "a6163a4714e75320b0ff3c40906d587cfd756f6e6843b012e0d6a67161f5f182",
+        "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+        "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+        "demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+        "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842"
+      }
+    },
+    "sources": [
+      {
+        "label": "glass-pill-dictation-typing",
+        "file": "src/scenes/45/GlassPillDictationTyping.tsx",
+        "symbol": "GlassPillDictationTyping"
+      }
+    ],
+    "keywords": [
+      "glass-pill-dictation-typing",
+      "glass-pill-dictation-typing",
+      "Shotcraft",
+      "interaction",
+      "玻璃胶囊听写"
+    ],
+    "heroFrame": 42,
+    "note": "玻璃输入条浮现，先亮光标再匀速打字；按钮暖光、背光和反光同时退去。可改文案、打字时长、尺寸与颜色。"
+  },
+  {
+    "id": "46",
+    "slot": "46",
+    "title": "碎片聚合与飞散",
+    "group": "碎片、拼贴与品牌揭示",
+    "fps": 30,
+    "frames": 156,
+    "window": [
+      0,
+      156
+    ],
+    "portrait": false,
+    "seconds": 5.2,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "slug": "fracture",
+    "styleKey": "fracture",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+      "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/fracture.mp4?v=1790980736804",
+      "galleryIndexRevision": "bdd94be16d60fa8f",
+      "slug": "fracture",
+      "styleKey": "fracture",
+      "source": "demos/opening/fracture/Fracture.tsx",
+      "recipe": "references/shots/opening/fracture.md",
+      "license": "Apache-2.0",
+      "upstreamFilesSha256": {
+        "demos/opening/fracture/Fracture.tsx": "d5c843e6ab8d1a8044e1268f0353b01488fc214a23d8592bee6ed5e3e15044c9",
+        "references/shots/opening/fracture.md": "cbcdd001ba74f63e5ce16c669c8f5b637fbd3b4617b6e970e932daae27bf3b73",
+        "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+        "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+        "demos/_fixtures/Motion.tsx": "961a9ce2401e38b5fe22fce7f44d84fc656d76aad0b178082e447feb01494421",
+        "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842"
+      }
+    },
+    "sources": [
+      {
+        "label": "fracture",
+        "file": "src/scenes/46/Fracture.tsx",
+        "symbol": "Fracture"
+      }
+    ],
+    "keywords": [
+      "fracture",
+      "fracture",
+      "Shotcraft",
+      "opening",
+      "碎片聚合与飞散"
+    ],
+    "heroFrame": 100,
+    "note": "25 片按中心波纹聚合成完整海报，短暂停留后加速飞散。可换海报图、字标和强调色，调整聚合间隔及散布。"
+  },
+  {
+    "id": "47",
+    "slot": "47",
+    "title": "3D 空间化运镜 · 爆炸分解",
+    "group": "素材缩窗、文件聚焦与空间定位",
+    "fps": 30,
+    "frames": 170,
+    "window": [
+      0,
+      170
+    ],
+    "portrait": false,
+    "seconds": 5.666666666666667,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "slug": "space-camera-moves",
+    "styleKey": "exploded-view",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+      "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/exploded-view.mp4?v=1790980736870",
+      "galleryIndexRevision": "bdd94be16d60fa8f",
+      "slug": "space-camera-moves",
+      "styleKey": "exploded-view",
+      "source": "demos/camera/space-camera-moves/ExplodedView.tsx",
+      "recipe": "references/shots/camera/space-camera-moves.md",
+      "license": "Apache-2.0",
+      "upstreamFilesSha256": {
+        "demos/camera/space-camera-moves/ExplodedView.tsx": "1e33668457721ab90f8d99135dd5d44fd508a20ca0b573f195b790bf5f60706e",
+        "references/shots/camera/space-camera-moves.md": "69b8c433cbd92ea073b84922cfae7a2c541f31df73cb54d2a115c3116b3f1fba",
+        "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+        "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+        "demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+        "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842"
+      }
+    },
+    "sources": [
+      {
+        "label": "space-camera-moves · exploded-view",
+        "file": "src/scenes/47/ExplodedView.tsx",
+        "symbol": "ExplodedView"
+      }
+    ],
+    "keywords": [
+      "space-camera-moves",
+      "exploded-view",
+      "Shotcraft",
+      "camera",
+      "3D 空间化运镜 · 爆炸分解"
+    ],
+    "heroFrame": 96,
+    "note": "五个界面构件沿 Z 轴错峰炸开、悬停环绕、逆序合体。可分别换板面、投影标注、收尾文字和强调色。"
+  },
+  {
+    "id": "48",
+    "slot": "48",
+    "title": "剧场聚光 · 主角卡片",
+    "group": "缩略图墙与选中卡移动",
+    "fps": 30,
+    "frames": 172,
+    "window": [
+      0,
+      172
+    ],
+    "portrait": false,
+    "seconds": 5.733333333333333,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "slug": "spotlight-hero-card",
+    "styleKey": "spotlight-hero-card",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+      "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/spotlight-hero-card.mp4?v=1790980736873",
+      "galleryIndexRevision": "bdd94be16d60fa8f",
+      "slug": "spotlight-hero-card",
+      "styleKey": "spotlight-hero-card",
+      "source": "demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx",
+      "recipe": "references/shots/opening/spotlight-hero-card.md",
+      "license": "Apache-2.0",
+      "upstreamFilesSha256": {
+        "demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx": "9cbd6248c7bc104b8ed1687048a3e1356ce1ca055ebbdbb3d2bebcc5a95def27",
+        "references/shots/opening/spotlight-hero-card.md": "1b3ff6146e51d32c5e8219399fdad6a1dbcaf938da77d60fd4a3a71b1f46a7cb",
+        "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+        "demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+        "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+        "demos/_fixtures/PageCam2D.tsx": "36b3b90680df7e99f0ced02f135181d7037f74c33a4f425cc01f7a110d20f69a",
+        "demos/_textures/live-layout.json": "dd99140e7806f0de58c91f98a4a5c2ef0b3e793817b46529e4f9e23b57186869",
+        "demos/_textures/projects-full.png": "685466cebc1f2c08076e975c72003abda096c0bd0cd7b8880baba22e227f7d3d",
+        "demos/_textures/card4.png": "26dff0fc4e4efe529c4002ef9703b827ba9d9a00d05cbcc9136bc88d385134ad",
+        "demos/_textures/card4-hires.png": "2d31a711702e7c4a4aea939717338141dbc81c490facea9691705f003e904b26"
+      }
+    },
+    "sources": [
+      {
+        "label": "spotlight-hero-card",
+        "file": "src/scenes/48/SpotlightHeroCard.tsx",
+        "symbol": "SpotlightHeroCard"
+      }
+    ],
+    "keywords": [
+      "spotlight-hero-card",
+      "spotlight-hero-card",
+      "Shotcraft",
+      "opening",
+      "剧场聚光 · 主角卡片"
+    ],
+    "heroFrame": 96,
+    "note": "钨丝光柱锁定主角，斜侧推近并浮起主卡，两圈描光后贴回原位。可换整页、主卡、光色与 3D 注记。"
+  },
+  {
+    "id": "49",
+    "slot": "49",
+    "title": "百叶窗翻页 · 12 叶错峰",
+    "group": "纸墨质感与转场",
+    "fps": 30,
+    "frames": 132,
+    "window": [
+      0,
+      132
+    ],
+    "portrait": false,
+    "seconds": 4.4,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "slug": "wipe-transitions",
+    "styleKey": "blinds-slice",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "gallery": "https://vincentwei1021.github.io/video-shotcraft/",
+      "galleryMedia": "https://vincentwei1021.github.io/video-shotcraft/media/blinds-slice.mp4?v=1790980736911",
+      "galleryIndexRevision": "bdd94be16d60fa8f",
+      "slug": "wipe-transitions",
+      "styleKey": "blinds-slice",
+      "source": "demos/transition/wipe-transitions/BlindsSlice.tsx",
+      "recipe": "references/shots/transition/wipe-transitions.md",
+      "license": "Apache-2.0",
+      "upstreamFilesSha256": {
+        "demos/transition/wipe-transitions/BlindsSlice.tsx": "65a85647f8b86df7cad7c01af58a2cbc70bd6cceb118dc0b76dd7347856aa2cc",
+        "references/shots/transition/wipe-transitions.md": "ca2484a1a47d8db59cd4a2b13b0803d7b5a74a91f10f95a3ff080250978f5db4",
+        "LICENSE": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+        "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+        "demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+        "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4"
+      }
+    },
+    "sources": [
+      {
+        "label": "wipe-transitions · blinds-slice",
+        "file": "src/scenes/49/BlindsSlice.tsx",
+        "symbol": "BlindsSlice"
+      }
+    ],
+    "keywords": [
+      "Shotcraft",
+      "wipe-transitions",
+      "blinds-slice",
+      "百叶窗",
+      "翻页"
+    ],
+    "heroFrame": 48,
+    "note": "12 叶物理弹簧错峰翻面，暗槽和叶缘高光随波扫过；源工程可单独换 A/B 图片。"
+  },
+  {
+    "id": "50",
+    "slot": "50",
+    "title": "说服力仪表 · 人物缩窗与数据墙",
+    "group": "滚数、环形进度与图表",
+    "fps": 30,
+    "frames": 146,
+    "window": [
+      0,
+      146
+    ],
+    "portrait": false,
+    "seconds": 4.866666666666666,
+    "nativeWidth": 1920,
+    "nativeHeight": 1080,
+    "previewWidth": 1920,
+    "previewHeight": 1080,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "heroFrame": 38,
+    "sources": [
+      {
+        "label": "说服力仪表与数据墙（可编辑）",
+        "file": "src/scenes/50/Dashboard.tsx",
+        "symbol": "Dashboard"
+      },
+      {
+        "label": "原片分层保真合成",
+        "file": "src/scenes/50/ReferencePlates.tsx",
+        "symbol": "ReferencePlates"
+      }
+    ],
+    "keywords": [
+      "一页枝鸥",
+      "第30秒",
+      "说服力",
+      "仪表盘",
+      "数据墙",
+      "人物缩窗",
+      "黑金",
+      "冷暖变色",
+      "00:30.000"
+    ]
+  },
+  {
+    "id": "51",
+    "slot": "51",
+    "title": "对比双分屏（滑动揭示）",
+    "group": "分屏、画中画与对比",
+    "fps": 30,
+    "frames": 296,
+    "window": [
+      0,
+      296
+    ],
+    "portrait": false,
+    "seconds": 9.866666666666667,
+    "nativeWidth": 960,
+    "nativeHeight": 540,
+    "previewWidth": 1280,
+    "previewHeight": 720,
+    "localOnly": true,
+    "sourceFormat": "remotion-project",
+    "slug": "split-compare-slider",
+    "upstream": {
+      "repository": "https://github.com/Vincentwei1021/video-talkcraft",
+      "gallery": "https://vincentwei1021.github.io/video-talkcraft/",
+      "demo": "https://vincentwei1021.github.io/video-talkcraft/demos/split-compare-slider/index.html",
+      "slug": "split-compare-slider",
+      "source": "template/cards/split-compare-slider.tsx",
+      "recipe": "references/cards/split-compare-slider.md",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "upstreamFilesSha256": {
+        "template/cards/split-compare-slider.tsx": "0fe6c944cc9b8144229a35576ff49c7482bc39a1de2e67001b82019e8992f475",
+        "references/cards/split-compare-slider.md": "177aea125a211c810fa6b5799fc79e53b01481f6d1fe039f6f6981f07ec709dc",
+        "demos/split-compare-slider/index.html": "7bc49db14ffce7c8ea7d666f2926115f61384aae5cdcf08b65d783f2fefa5cf8",
+        "LICENSE": "ebe8b7ad95a04a78e6f233db4ffcfa2c03a1d8cfa2c49d537658b36e81603b7c",
+        "demos/_lib/media/p-1043.jpg": "fbfc1389bb10bc784449fa36df86edc91d4ba620e4e199adb5bfaeb61a27e4d7",
+        "demos/_lib/media/ATTRIBUTION.md": "2b62437d16ae4a6fbffd6ad6ee92c612e5d21cffadf7def9c3384b32f763a00a"
+      },
+      "demoImage": {
+        "filename": "p-1043.jpg",
+        "author": "Christian Joudrey",
+        "title": "River beneath Yosemite cliffs",
+        "license": "Unsplash License",
+        "licenseUrl": "https://unsplash.com/license",
+        "original": "https://unsplash.com/photos/mWRR1xj95hg",
+        "metadata": "https://picsum.photos/id/1043/info",
+        "demoAsset": "https://vincentwei1021.github.io/video-talkcraft/demos/_lib/media/p-1043.jpg",
+        "demoAndPublicBytesMatched": true
+      }
+    },
+    "sources": [
+      {
+        "label": "TalkCraft · 对比双分屏（滑动揭示）",
+        "file": "src/scenes/51/SplitCompareSlider.tsx",
+        "symbol": "SplitCompareSlider"
+      }
+    ],
+    "keywords": [
+      "TalkCraft",
+      "split-compare-slider",
+      "前后对比",
+      "蒙版",
+      "分屏",
+      "滑动揭示",
+      "调色前后"
+    ],
+    "heroFrame": 75,
+    "note": "原版同构图滑动揭示：单一进度联动白线与裁切，双图同步慢推；可更换两图和标签。圆钮由时间轴驱动。"
+  }
+]
