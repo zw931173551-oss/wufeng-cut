@@ -14,9 +14,9 @@ const CHAPTERS = [
 ];
 
 const CAPTIONS = [
-  {startFrame: 8, endFrame: 90, text: '欢迎使用通用口播智能导演工程底座'},
-  {startFrame: 122, endFrame: 210, text: '全画幅 x=540 正中对称与 3D 动效已就绪'},
-  {startFrame: 242, endFrame: 315, text: '放入原视频即可按 21 道硬门禁一键出片'},
+  {startFrame: 8, endFrame: 90, text: '先听原片，再定封面和标题'},
+  {startFrame: 122, endFrame: 210, text: '让观众看清每一步操作'},
+  {startFrame: 242, endFrame: 315, text: '试剪确认后再剪全片'},
 ];
 
 export const EpisodeMain: React.FC = () => {
@@ -30,7 +30,7 @@ export const EpisodeMain: React.FC = () => {
       <TzDarkWatermarkSpace frame={frame} />
       {frame < 120 ? (
         <Sequence from={6} durationInFrames={114}>
-          <TzDepthHeroWord heroWord="开箱即剪" subLine="52 款真 Remotion 组件 · 21 道硬门禁" badge="READY" />
+          <TzDepthHeroWord heroWord="无锋口播" subLine="205 个动效组件 · 21 项剪辑检查" badge="V5.0" />
           <TzSpatialSandwichWord frame={frame} leftChars={['真', '3D']} rightChars={['融', '景']} leftIn={leftIn} rightIn={rightIn} fadeOut={1} />
         </Sequence>
       ) : null}
@@ -49,8 +49,8 @@ export const EpisodeMain: React.FC = () => {
         </Sequence>
       ) : null}
       {frame >= 240 ? (
-        <Sequence from={240} durationInFrames={90}>
-          <CatFisheyeFocusZoom title="真机实拍 3D 推镜" subtitle="曲面视窗 · 荧光锁焦" callout="21 道硬门禁全绿放行" theme="dark" />
+        <Sequence from={240} durationInFrames={90} style={{top: 90}}>
+          <CatFisheyeFocusZoom zoomScale={1.06} title="3D 聚焦演示" subtitle="曲面视窗 · 荧光锁焦" callout="导出后检查画面和声音" theme="dark" />
         </Sequence>
       ) : null}
       <ChapterProgressBar frame={frame} totalFrames={330} chapters={CHAPTERS} />
